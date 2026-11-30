@@ -1,0 +1,7 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- 서류 가방 아이콘 -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M44,36h20a4,4 0,0 1,4 4v4h8a4,4 0,0 1,4 4v22a4,4 0,0 1,-4 4H32a4,4 0,0 1,-4 -4V48a4,4 0,0 1,4 -4h8v-4a4,4 0,0 1,4 -4zM46,40v4h16v-4z"/>
+</vector>

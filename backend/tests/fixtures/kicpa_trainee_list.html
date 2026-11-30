@@ -1,0 +1,3303 @@
+
+
+
+
+
+
+
+
+<script type="text/javascript" src="/javascript/jquery/jquery-1.10.2.min.js;jsessionid=D2A45D67C5C5EBDDB08BAAD672268718.tomcat-portal1"></script>
+<script type="text/javascript" src="/kicpa/res/common/js/common.js;jsessionid=D2A45D67C5C5EBDDB08BAAD672268718.tomcat-portal1?ver=1794293061846"></script>
+<script type="text/javascript" src="/kicpa/res/common/js/aesUtil.js;jsessionid=D2A45D67C5C5EBDDB08BAAD672268718.tomcat-portal1"></script>
+<div id="comm_section">
+	<input type="hidden" name="commSessionKEY"   id="commSessionKEY" value="D2A45D67C5C5EBDD"/>
+</div>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>한국공인회계사회</title>
+	<link rel="stylesheet" href="/kicpa/res/common/css/jquery-confirm.min.css;jsessionid=D2A45D67C5C5EBDDB08BAAD672268718.tomcat-portal1"/>
+	<link rel="stylesheet" href="/kicpa/res/krhome/css/reset.css;jsessionid=D2A45D67C5C5EBDDB08BAAD672268718.tomcat-portal1" />
+	<link rel="stylesheet" href="/kicpa/res/krhome/css/nav.css;jsessionid=D2A45D67C5C5EBDDB08BAAD672268718.tomcat-portal1" />
+	<link rel="stylesheet" href="/kicpa/res/krhome/css/sub.css;jsessionid=D2A45D67C5C5EBDDB08BAAD672268718.tomcat-portal1?param=1" />
+	
+	<script type="text/javascript" src="/kicpa/res/krhome/js/jquery-1.9.1.js;jsessionid=D2A45D67C5C5EBDDB08BAAD672268718.tomcat-portal1"></script>
+	<script type="text/javascript" src="/kicpa/res/krhome/js/jquery.dotdotdot.js;jsessionid=D2A45D67C5C5EBDDB08BAAD672268718.tomcat-portal1"></script>
+	<script type="text/javascript" src="/kicpa/res/krhome/js/jquery.bxslider.js;jsessionid=D2A45D67C5C5EBDDB08BAAD672268718.tomcat-portal1"></script>
+	<script type="text/javascript" src="/kicpa/res/krhome/js/jquery.fancybox.min.js;jsessionid=D2A45D67C5C5EBDDB08BAAD672268718.tomcat-portal1"></script>
+	<script type="text/javascript" src="/kicpa/res/krhome/js/run.js;jsessionid=D2A45D67C5C5EBDDB08BAAD672268718.tomcat-portal1"></script>
+	<script type="text/javascript" src="/kicpa/res/board/js/run.js;jsessionid=D2A45D67C5C5EBDDB08BAAD672268718.tomcat-portal1"></script>
+	<script type="text/javascript" src="/kicpa/res/common/js/jquery-confirm.min.js;jsessionid=D2A45D67C5C5EBDDB08BAAD672268718.tomcat-portal1"></script>
+	<style>
+		.select_search_wrap .right_m{margin-right:-4px}
+	</style>
+	
+	<script type="text/javascript">
+		//input 만들기
+		function fn_form_html(form_id, type, input_id, value){
+			var q = '\''
+			var input = ""
+			+"<input"
+			+" type="+q+type+q
+			+" id="+q+input_id+q
+			+" name="+q+input_id+q
+			+" value="+q+value+q+"/>";
+			
+			$(form_id).append(input);
+		}
+		//form 안에 중복되는 input 값 넣기
+		function fn_make_form(form_id){
+			fn_form_html(form_id,"hidden","ijIdNum","");
+			fn_form_html(form_id,"hidden","page","1");
+			fn_form_html(form_id,"hidden","srhType","");
+			fn_form_html(form_id,"hidden","srhKey","");
+			fn_form_html(form_id,"hidden","searchIjArea",""); 		// 0000
+			fn_form_html(form_id,"hidden","searchArea",""); 			// 00__
+			fn_form_html(form_id,"hidden","ijCareer","");
+			fn_form_html(form_id,"hidden","ijLastschool","");
+			fn_form_html(form_id,"hidden","ijPay","");
+			fn_form_html(form_id,"hidden","ijEmpSep","all");
+			fn_form_html(form_id,"hidden","ijCoSep","");
+			fn_form_html(form_id,"hidden","searchAreaBack","");	// __00
+			fn_form_html(form_id,"hidden","ijJobSep","");
+			
+			fn_form_html(form_id,"hidden","ijIntId","");
+			fn_form_html(form_id,"hidden","ijWname","");
+		}
+		
+		$(document).ready(function() {
+			try
+			{
+				//페이징 세팅 
+				document.getElementById("pagingArea").innerHTML = fn_setPage(1, 2, 10);			
+				//즐겨찾기 관리 세팅
+				fn_setBookmarkManage("");
+				//iframe resizing
+				parent.fn_childIframeAutoresize(parent.document.getElementById(window.name),parseInt($("#sub_contents").height()));
+				parent.fn_scrollTop();
+			}
+			catch(e) 
+			{}
+			
+			//form_input 안에 만들어 주기
+			fn_make_form("#detailForm");
+			fn_make_form("#editForm");
+			fn_make_form("#paramSearchform");
+			fn_make_form("#tabSearchform");
+			
+			//첫 로딩시 select box : selected 지역 설정 (지역무관으로)
+			if($("#paramSearchform > #searchIjArea").val() == null || !$("#paramSearchform > #searchIjArea").val()){
+				$("#FdistCls option").each(function() {
+					if($(this).val() == "18"){
+						$(this).attr("selected",true);
+					}
+				});
+			}
+			
+			
+			
+		
+			// 근무 지역 select box load 로 불러오기 >> /admin/jobSearch/modifyAreaAjax.face
+			//areaCode : 앞 두번째까지의 코드
+			//areaFull : 네번째까지의 코드
+			$("#FdistCls").change(function () {
+					var url = "/home/jobOffrSrchMngt/modifyAreaAjax.face;jsessionid=D2A45D67C5C5EBDDB08BAAD672268718.tomcat-portal1";
+					var areaCode = $("#paramSearchform > #searchArea").val();
+					var areaFull = $("#paramSearchform > #searchIjArea").val();
+				$( "#FdistCls option:selected" ).each(function() {
+				      var areaCode = $(this).val();
+				      var areaFull = $(this).val() + "00";
+				      var codeBack = areaFull.substr(2,3);
+				      
+				      $("#paramSearchform > #searchArea").val(areaCode);
+				      $("#tabSearchform > #searchArea").val(areaCode);
+				      $("#editForm > #searchArea").val(areaCode);
+				      $("#detailForm > #searchArea").val(areaCode);
+				      
+				      $("#paramSearchform > #searchIjArea").val(areaFull);
+				      $("#tabSearchform > #searchIjArea").val(areaFull);
+				      $("#editForm > #searchIjArea").val(areaFull);
+				      $("#detailForm > #searchIjArea").val(areaFull);
+				      
+				      $("#paramSearchform > #searchAreaBack").val(codeBack);
+				      $("#tabSearchform > #searchAreaBack").val(codeBack);
+				      $("#editForm > #searchAreaBack").val(codeBack);
+				      $("#detailForm > #searchAreaBack").val(codeBack);
+				      /*
+				      $("#FdistClsLoad").load(url,{areaCode:areaCode,areaFull:areaFull},function(data){
+				    	  	$("#FdistClsLoad").change();
+				      });
+				      */
+				 });
+			}).change();
+			
+			$("#FijCoSep").change(function () {
+				$( "#FijCoSep option:selected" ).each(function() {
+				      var coSepCode = $(this).val();
+				      $("#paramSearchform > #ijCoSep").val(coSepCode);
+				      $("#tabSearchform > #ijCoSep").val(coSepCode);
+				      $("#editForm > #ijCoSep").val(coSepCode);
+				      $("#detailForm > #ijCoSep").val(coSepCode);
+				 });
+			}).change();
+			
+			//페이지 로딩시 회사분류탭 value 가 없을 경우
+			var ijEmpSep = $("#paramSearchform > #ijEmpSep").val();
+			if(ijEmpSep =="" || ijEmpSep == null || "all" == "" || "all" == null){
+				$("#FijEmpSepLi:first").attr("class","on");
+				$("#paramSearchform > #ijCoSep").val("1");
+				$("#tabSearchform > #ijCoSep").val("1");
+				$("#detailForm > #ijCoSep").val("1");
+				$("#editForm > #ijCoSep").val("1");
+			}
+			//회사분류탭 click
+ 			$(document).on("click","#FijEmpSep",function(){
+				fn_submit_val("#tabSearchform","#ijEmpSep",$(this).val());
+				fn_submit_val("#paramSearchform","#ijEmpSep",$(this).val());
+				fn_tab_search();				
+			});
+			
+		});
+
+		
+		//form 안에 사용자 value 값 넣기
+		function fn_submit_val(form_id,chil_id,into_val_id){
+			str = into_val_id.substr(0,1);
+			if(str == '.' || str == '#'){
+				$(form_id+">"+chil_id).val($(into_val_id).val());
+			}else{
+				$(form_id+">"+chil_id).val(into_val_id);
+			}
+		}
+		
+		//각각의 form 중 공통으로 쓰이는 submit 전  value 코드
+		function fn_submit_all_val(id){
+			fn_submit_val(id,'#srhType','#FsrhType');
+			fn_submit_val(id,'#srhKey','#in_search');
+			fn_submit_val(id,'#searchArea','#FdistCls');
+			fn_submit_val(id,'#ijCareer','#FijCareer');
+			fn_submit_val(id,'#ijLastschool','#FijLastschool');
+			fn_submit_val(id,'#ijPay','#FijPay');
+			fn_submit_val(id,'#ijPay','#FijPay');
+			
+			
+			//fn_submit_val(id,'#ijEmpSep','#ijEmpSep');			
+		}
+		//각각의 form 중 공통으로 쓰이는 submit 전  value 코드
+		function fn_submit_all_val_init(id){
+			fn_submit_val(id,'#FsrhType','');
+			fn_submit_val(id,'#srhKey','');
+			fn_submit_val(id,"#page","1");
+			fn_submit_val(id,'#ijCareer','-1');
+			fn_submit_val(id,'#ijLastschool','-1');
+			fn_submit_val(id,'#ijPay','-1');
+			fn_submit_val(id,'#searchIjArea','1800');
+			fn_submit_val(id,'#searchArea','18');
+		}
+		
+		//글쓰기 페이지로 이동
+		function fn_edit(){
+			if(fn_isNull("")){
+				fn_submit_all_val_init("#editForm");
+			}
+			$("#editForm").submit();
+		}
+		
+		//게시글 상세 이동
+		function fn_detail(bltnNo)
+		{
+			if(fn_isNull("")){
+				fn_submit_all_val_init("#detailForm");
+			}
+			$("#detailForm > #ijIdNum").val(bltnNo);
+			$("#detailForm").submit();
+		}
+		//빈값 체크 -- (공통)
+		function fn_search_val_check(id,name){
+			check = 1;
+			if($(id).val() == ""){check = 0;}
+			if(check == 0){
+				parent.fn_layerAlert({ type:'warn', msg:'['+name+']을(를) 입력하세요.', callback:function(){$(id).focus();} });
+				return false;
+			}
+			return true;
+		}
+		//검색 submit 하기전 함수
+		function fn_search_before(page){
+			fn_search(page)
+		}
+		//게시판 검색 
+		function fn_search(page)
+		{
+			
+			if(!fn_isNull(page))
+			{
+				$("#paramSearchform > #page").val(page);
+				//페이징
+				if(!fn_isNull($("#paramSearchform > #srhType").val())){
+					$("#paramSearchform > #searchIjArea").val("");
+					$("#paramSearchform > #searchArea").val("");
+					$("#paramSearchform > #ijCareer").val("");
+					$("#paramSearchform > #ijPay").val("");
+					$("#paramSearchform > #ijEmpSep").val("all");
+					$("#paramSearchform > #ijLastschool").val("");
+					$("#paramSearchform > #ijCoSep").val("");
+					$("#paramSearchform > #searchAreaBack").val("");
+					$("#paramSearchform > #ijJobSep").val("");
+					$("#paramSearchform > #srhType").val("");
+					$("#paramSearchform > #srhKey").val("");
+				}else{
+					fn_submit_all_val('#paramSearchform');
+				}
+			}else{
+				//검색
+				fn_submit_all_val('#paramSearchform');
+				$("#paramSearchform > #page").val(1);
+			}
+			$("#paramSearchform").submit();
+		}
+		
+		//메인 serach box 위에 있는 탭을 누를 시 검색 설정
+		function fn_tab_search(){
+			fn_submit_all_val('#tabSearchform');
+			fn_submit_val("#tabSearchform",'#FsrhType','');
+			fn_submit_val("#tabSearchform",'#srhKey','');
+			$("#tabSearchform > #page").val(1);
+
+			$("#tabSearchform").submit();
+		}
+		
+		//2017.07.22 sskim : 정렬 순서 변경 
+		function fn_changeSortVal(mode,thisId,thisSort,preId,preSort,nextId,nextSort)
+		{
+			if(mode =="up" && fn_isNull(nextId))
+			{
+				parent.fn_layerAlert({ type:'warn', msg:'다음 데이터가 없습니다.'});
+				return;
+			}
+			if(mode =="down" && fn_isNull(preId))
+			{
+				parent.fn_layerAlert({ type:'warn', msg:'이전 데이터가 없습니다.'});
+				return;
+			}
+			
+			parent.fn_layerConfirm({ msg: '현재 라인의 정렬순서를 변경하시겠습니까?', callback: function fn_confirmCallback()
+				{
+					$.ajax
+					({
+				        type : 'post',
+				        url : '/home/jobOffrSrchNewGnrl/changeSortOrd.face;jsessionid=D2A45D67C5C5EBDDB08BAAD672268718.tomcat-portal1',
+				        dataType : 'json',
+				        data : "mode="+mode+"&ijIdNum="+thisId+"&ijSortOrd="+thisSort+"&preId="+preId+"&preSortOrd="+preSort+"&nextId="+nextId+"&nextSortOrd="+nextSort,
+				        async: false,
+				        success:function(json)
+				        {
+				        	fn_search();
+				        }
+				        ,error:function(request,status,error)
+				        {
+				        	parent.fn_layerAlert({ type:'warn', msg:'잠시 후 다시 시도해주세요.'});
+				        } 
+				   });											
+				}
+			}); 
+		}
+		function resizeIframe(obj) 
+		{
+			obj.style.height = '0px';
+			obj.style.height = obj.contentWindow.document.body.scrollHeight + 'px';
+		}		
+	</script>
+	
+	
+</head>
+<body>
+<div id="form_box">
+	
+</div>
+<form id="searchForm" name="searchForm" method="post" action="/home/jobOffrSrchNewGnrl/list.face;jsessionid=D2A45D67C5C5EBDDB08BAAD672268718.tomcat-portal1">
+		<input type="hidden" id="page" name="page" value="1"/>
+		<input type="hidden" id="srhType" name="srhType"/>
+		<input type="hidden" id="srhKey" name="srhKey"/>
+		<input type="hidden" name="listCnt" value="20"/>
+</form>
+<form id="detailForm" name="detailForm" method="post" action="/home/jobOffrSrchNewGnrl/detail.face;jsessionid=D2A45D67C5C5EBDDB08BAAD672268718.tomcat-portal1"></form>
+<form id="editForm" name="editForm" method="post" action="/home/jobOffrSrchNewGnrl/edit.face;jsessionid=D2A45D67C5C5EBDDB08BAAD672268718.tomcat-portal1"></form>
+<!-- basic search -->
+<form id="paramSearchform" name="paramSearchform" method="post" action="/home/jobOffrSrchNewGnrl/list.face;jsessionid=D2A45D67C5C5EBDDB08BAAD672268718.tomcat-portal1">
+	<input type="hidden" name="listCnt" value="20"/>
+</form>
+<!-- tab search -->
+<form id="tabSearchform" name="tabSearchform" method="post" action="/home/jobOffrSrchNewGnrl/list.face;jsessionid=D2A45D67C5C5EBDDB08BAAD672268718.tomcat-portal1">
+	<input type="hidden" name="listCnt" value="20"/>
+</form>
+
+
+<div class="con_article" id="sub_contents">
+
+	
+					<div class="article" style="margin-bottom:20px;">
+							<ul class="ul_st03">
+								<li><span><i class="txt_blue">수습 회계사 및 공인회계사 시험 합격자 대상</i> 채용 공고 게시글만 등록해 주시기 바랍니다.</span></li>
+							    <li><span>구인정보 게시물은<i class="txt_blue"> 업체명, 담당자, 전화번호 등</i> 게시물 등록정보를 이용자가 알 수 있도록 <i class="txt_blue">정확히 기재</i>하여 주시기 바랍니다. 또한 공공의 이익(Public Interest)에 부합하지 않거나, 개인정보 노출 등 본 게시판의 운영목적에 위배되는 게시물은 등록할 수 없으며, 운영자가 삭제할 수 있습니다.</span></li>
+							    <li><span>등록한 지 1개월이 경과된 게시물은 자동 삭제됨을 양해하여 주시기 바랍니다.</span></li>
+							    <li><span>구인 글 등록은 로그인 후 리스트 하단의 글쓰기 버튼을 클릭하여 작성할 수 있습니다.</span></li>
+							</ul>
+						</div> <!-- //article -->
+						<div class="article" style="margin-bottom:20px;">
+							<div class="select_search_wrap" style="padding-top:15px; display: none;">
+								<ul class="ul_st03">
+									<li>
+										<span class="txt_blue" style="text-align: left;">구인정보는 아래의 조건을 선택하여 검색할 수 있습니다.</span>
+									</li>
+								</ul>
+								
+								
+									<div class="right_m" style="display: none;">
+										<div class="select_wrap" style="width:90px;">
+											<select id="FijJobSep">
+												<option value="-1">-채용구분-</option>
+												
+													
+														<option 
+															value="0"
+															
+														>
+															무관
+														</option>
+													
+												
+													
+												
+													
+														<option 
+															value="2"
+															
+														>
+															평직원
+														</option>
+													
+												
+													
+														<option 
+															value="3"
+															
+														>
+															대리급
+														</option>
+													
+												
+													
+														<option 
+															value="4"
+															
+														>
+															과장급
+														</option>
+													
+												
+													
+														<option 
+															value="5"
+															
+														>
+															부장급
+														</option>
+													
+												
+													
+														<option 
+															value="6"
+															
+														>
+															사무장급
+														</option>
+													
+												
+													
+														<option 
+															value="8"
+															
+														>
+															수습CPA
+														</option>
+													
+												
+											</select>
+										</div> <!-- //select_st02 -->
+									</div>
+								
+								<div class="right_m" style="display: none;">
+									<div class="select_wrap" style="width:90px;">
+										<label for="FijCareer" class="label_none">경력</label>
+										<select id="FijCareer" name="FijCareer">
+											<option value="-1">-경력-</option>
+											
+												<option 
+													value="0"
+													
+												>
+													무관
+												</option>
+											
+												<option 
+													value="1"
+													
+												>
+													신입
+												</option>
+											
+												<option 
+													value="2"
+													
+												>
+													1~3년
+												</option>
+											
+												<option 
+													value="3"
+													
+												>
+													3~5년
+												</option>
+											
+												<option 
+													value="4"
+													
+												>
+													5~10년
+												</option>
+											
+												<option 
+													value="5"
+													
+												>
+													10년이상
+												</option>
+											
+										</select>
+									</div>
+								</div>
+
+								<div class="right_m" style="display: none;">
+									<div class="select_wrap" style="width:130px;">
+										<label for="FijLastschool" class="label_none">학력</label>
+										<select id="FijLastschool" name="">
+											<option value="-1">-학력-</option>
+											
+												<option 
+													value="0"
+													
+												>
+													무관
+												</option>
+											
+												<option 
+													value="1"
+													
+												>
+													고졸 이상
+												</option>
+											
+												<option 
+													value="2"
+													
+												>
+													대졸(2,3년) 이상
+												</option>
+											
+												<option 
+													value="3"
+													
+												>
+													대졸(4년) 이상
+												</option>
+											
+												<option 
+													value="4"
+													
+												>
+													대학원졸 이상
+												</option>
+											
+										</select>
+									</div>
+								</div>
+								<div class="right_m" style="display: none;">
+									<div class="select_wrap" style="width:140px;">
+										<label for="FijPay" class="label_none">급여조건</label>
+										<select id="FijPay">
+											<option value="-1">-급여조건-</option>
+											
+												<option 
+													value="0"
+													
+												>
+													협의 후 결정
+												</option>
+											
+												<option 
+													value="1"
+													
+												>
+													100만원 미만
+												</option>
+											
+												<option 
+													value="2"
+													
+												>
+													100~200만원 미만
+												</option>
+											
+												<option 
+													value="3"
+													
+												>
+													200~300만원 미만
+												</option>
+											
+												<option 
+													value="4"
+													
+												>
+													300~400만원 미만
+												</option>
+											
+												<option 
+													value="5"
+													
+												>
+													400~500만원 미만
+												</option>
+											
+												<option 
+													value="6"
+													
+												>
+													500만원 이상
+												</option>
+											
+										</select>
+									</div>
+								</div>
+
+								
+								<button class="btn btn_st02" onclick="javascript:fn_search();">검색</button>
+							</div>
+						</div><!-- article -->
+					<div class="tab_wrap">
+						<div class="tab_st01 on" style="margin-bottom:10px;">
+							<ul>
+								<li id="FijEmpSepLi"  class="on" >
+									<button value="all" id="FijEmpSep" name="FijEmpSep">
+										전체
+									</button>
+								</li>
+								
+								
+									<li id="FijEmpSepLi"  >
+										<button value="5" id="FijEmpSep" name="FijEmpSep" >
+											풀타임
+										</button>
+									</li>
+								
+								
+									<li id="FijEmpSepLi"  >
+										<button value="6" id="FijEmpSep" name="FijEmpSep" >
+											파트타임
+										</button>
+									</li>
+								
+								
+									<li id="FijEmpSepLi"  >
+										<button value="7" id="FijEmpSep" name="FijEmpSep" >
+											인턴쉽
+										</button>
+									</li>
+														
+							</ul>
+						</div> <!-- //tab_st01 -->
+					</div> <!-- //tab_wrap -->
+					<div class="sec sec_01 on">	
+						<div class="article">
+							<div class="board_top cf" style="border: none;">
+								<div class="board_top_right cf">		
+									
+								</div> <!-- //board_top_right -->
+							</div> <!-- //board_top -->
+							
+							<div id="jobDiv" class="board_top cf">
+								<div class="board_top_left cf">
+									<div class="total_wrap">
+										<p class="page">
+											<strong>1</strong>
+											/
+											
+											
+												2 페이지
+											
+										</p>
+										<p class="total">(총 33 건)</p>
+									</div>
+								</div>
+								<div class="board_top_right cf">
+									<div class="select_wrap">
+										<label for="FijCoSep" class="label_none">회사구분</label>
+										<select id="FijCoSep" name="FijCoSep">
+											<option value="-1">-회사구분-</option>
+											
+												<option 
+													value="1"
+													
+												>
+													회계법인
+												</option>
+											
+												<option 
+													value="2"
+													
+												>
+													회계사무소
+												</option>
+											
+												<option 
+													value="3"
+													
+												>
+													공공기관
+												</option>
+											
+												<option 
+													value="4"
+													
+												>
+													일반기업
+												</option>
+											
+										</select>
+									</div>
+									
+								
+									<div class="select_wrap">
+										<label for="FdistCls" class="label_none">지역무관</label>
+										<select id="FdistCls" name="FdistCls">
+											
+												<option 
+													value="01"
+													
+												>
+													강원
+												</option>
+											
+												<option 
+													value="02"
+													
+												>
+													경기
+												</option>
+											
+												<option 
+													value="03"
+													
+												>
+													경남
+												</option>
+											
+												<option 
+													value="04"
+													
+												>
+													경북
+												</option>
+											
+												<option 
+													value="05"
+													
+												>
+													광주
+												</option>
+											
+												<option 
+													value="06"
+													
+												>
+													대구
+												</option>
+											
+												<option 
+													value="07"
+													
+												>
+													대전
+												</option>
+											
+												<option 
+													value="08"
+													
+												>
+													부산
+												</option>
+											
+												<option 
+													value="09"
+													
+												>
+													서울
+												</option>
+											
+												<option 
+													value="10"
+													
+												>
+													세종
+												</option>
+											
+												<option 
+													value="11"
+													
+												>
+													울산
+												</option>
+											
+												<option 
+													value="12"
+													
+												>
+													인천
+												</option>
+											
+												<option 
+													value="13"
+													
+												>
+													전남
+												</option>
+											
+												<option 
+													value="14"
+													
+												>
+													전북
+												</option>
+											
+												<option 
+													value="15"
+													
+												>
+													제주
+												</option>
+											
+												<option 
+													value="16"
+													
+												>
+													충남
+												</option>
+											
+												<option 
+													value="17"
+													
+												>
+													충북
+												</option>
+											
+												<option 
+													value="18"
+													
+												>
+													지역무관
+												</option>
+											
+										</select>
+									</div>
+																		
+									<div class="select_wrap">
+										<label for="FsrhType" class="label_none">선택하세요.</label>
+										<select id="FsrhType" name="FsrhType">
+											<option value="IJ_WTITLE"  >제목</option>
+											<option value="IJ_CONTENT"  >내용</option>
+											<option value="IJ_CO_NAME"  >회사명</option>
+										</select>
+									</div>
+									<div class="search_wrap cf">
+										<label>
+											<input 
+												id="in_search" 
+												type="text" 
+												name="FsrhKey"
+												value="" 
+												onkeypress="if(event.keyCode==13) {javascript:fn_search();return false;}"
+											>
+										</label>
+										<button class="btn_search" onclick="javascript:fn_search();" >검색</button>
+									</div>
+								</div> <!-- //board_top_right -->
+							</div>
+							<table class="table_st02" summary="게시판 리스트">
+								<caption>게시판 리스트</caption>
+								<colgroup>
+									<col width="65px">
+									<col width="*">
+									<col width="110px">
+									<col width="110px">
+									<col width="80px">
+									<col width="80px">
+									<col width="100px">
+									<col width="65px">
+									
+								</colgroup>
+								<thead>
+									<tr>
+										<th>번호</th>
+										<th>제목</th>
+										<th>회사명</th>
+										<th>지역</th>
+										<th>구직완료 구분</th>
+										<th>고용형태</th>
+										<th>등록일자</th>
+										
+											
+											
+												<th class="last">조회수</th>											
+											
+										
+									</tr>
+								</thead>
+								<tbody>
+									
+										<tr>
+											<td class="">33</td>
+											<td class="subject">
+												<a 
+													class="subject_title" 
+													onclick="javascript:fn_detail('1796014730197')"
+													href="#"
+													>
+														
+														[정진세림회계법인] (풀타임)수습회계사 (추가)모집 
+												</a>											
+											</td>
+											<td class="txt_l">정진세림회계법인</td>
+											<td class="txt_l">
+												<!-- 시도 -->
+												
+												 
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+														서울
+														
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+												&nbsp
+												<!-- 세부지역 -->
+												
+													
+														
+													
+														강남구
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+												
+											</td>
+											<td class="">
+												
+													채용중
+																											
+												 
+											</td>
+											<td>
+												
+													풀타임
+												
+													
+												
+													
+												
+											</td>
+											<td>2026.11.30</td>
+											<td class="">88</td>
+											
+										</tr>
+									
+										<tr>
+											<td class="">32</td>
+											<td class="subject">
+												<a 
+													class="subject_title" 
+													onclick="javascript:fn_detail('1795747732156')"
+													href="#"
+													>
+														
+														[예일회계법인] 신입회계사 Full Time 채용
+												</a>											
+											</td>
+											<td class="txt_l">예일회계법인</td>
+											<td class="txt_l">
+												<!-- 시도 -->
+												
+												 
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+														서울
+														
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+												&nbsp
+												<!-- 세부지역 -->
+												
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														서초구
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+												
+											</td>
+											<td class="">
+												
+													채용중
+																											
+												 
+											</td>
+											<td>
+												
+													풀타임
+												
+													
+												
+													
+												
+											</td>
+											<td>2026.11.30</td>
+											<td class="">87</td>
+											
+										</tr>
+									
+										<tr>
+											<td class="">31</td>
+											<td class="subject">
+												<a 
+													class="subject_title" 
+													onclick="javascript:fn_detail('1795671784766')"
+													href="#"
+													>
+														
+														[광교회계법인] 수습공인회계사 모집
+												</a>											
+											</td>
+											<td class="txt_l">광교회계법인</td>
+											<td class="txt_l">
+												<!-- 시도 -->
+												
+												 
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+														서울
+														
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+												&nbsp
+												<!-- 세부지역 -->
+												
+													
+														전체
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+												
+											</td>
+											<td class="">
+												
+													채용중
+																											
+												 
+											</td>
+											<td>
+												
+													
+												
+													파트타임
+												
+													
+												
+											</td>
+											<td>2026.11.27</td>
+											<td class="">521</td>
+											
+										</tr>
+									
+										<tr>
+											<td class="">30</td>
+											<td class="subject">
+												<a 
+													class="subject_title" 
+													onclick="javascript:fn_detail('1795769738174')"
+													href="#"
+													>
+														
+														[회계법인 아성] 수습공인회계사 Part-time 채용
+												</a>											
+											</td>
+											<td class="txt_l">회계법인 아성</td>
+											<td class="txt_l">
+												<!-- 시도 -->
+												
+												 
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+														서울
+														
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+												&nbsp
+												<!-- 세부지역 -->
+												
+													
+														
+													
+														강남구
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+												
+											</td>
+											<td class="">
+												
+													채용중
+																											
+												 
+											</td>
+											<td>
+												
+													
+												
+													파트타임
+												
+													
+												
+											</td>
+											<td>2026.11.27</td>
+											<td class="">557</td>
+											
+										</tr>
+									
+										<tr>
+											<td class="">29</td>
+											<td class="subject">
+												<a 
+													class="subject_title" 
+													onclick="javascript:fn_detail('1795745470646')"
+													href="#"
+													>
+														
+														[회계법인 해솔] 2026년 수습공인회계사(Full-Time) 채용
+												</a>											
+											</td>
+											<td class="txt_l">회계법인 해솔</td>
+											<td class="txt_l">
+												<!-- 시도 -->
+												
+												 
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+														서울
+														
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+												&nbsp
+												<!-- 세부지역 -->
+												
+													
+														전체
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+												
+											</td>
+											<td class="">
+												
+													채용중
+																											
+												 
+											</td>
+											<td>
+												
+													풀타임
+												
+													
+												
+													
+												
+											</td>
+											<td>2026.11.27</td>
+											<td class="">562</td>
+											
+										</tr>
+									
+										<tr>
+											<td class="">28</td>
+											<td class="subject">
+												<a 
+													class="subject_title" 
+													onclick="javascript:fn_detail('1795745262377')"
+													href="#"
+													>
+														
+														[신현회계법인] 수습회계사를 채용합니다.
+												</a>											
+											</td>
+											<td class="txt_l">신현회계법인</td>
+											<td class="txt_l">
+												<!-- 시도 -->
+												
+												 
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+														서울
+														
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+												&nbsp
+												<!-- 세부지역 -->
+												
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														성동구
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+												
+											</td>
+											<td class="">
+												
+													채용중
+																											
+												 
+											</td>
+											<td>
+												
+													풀타임
+												
+													
+												
+													
+												
+											</td>
+											<td>2026.11.27</td>
+											<td class="">528</td>
+											
+										</tr>
+									
+										<tr>
+											<td class="">27</td>
+											<td class="subject">
+												<a 
+													class="subject_title" 
+													onclick="javascript:fn_detail('1793864828909')"
+													href="#"
+													>
+														
+														[선영회계법인] 수습공인회계사(택스본부 파트장 트랙) 채용
+												</a>											
+											</td>
+											<td class="txt_l">선영회계법인</td>
+											<td class="txt_l">
+												<!-- 시도 -->
+												
+												 
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+														서울
+														
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+												&nbsp
+												<!-- 세부지역 -->
+												
+													
+														
+													
+														강남구
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+												
+											</td>
+											<td class="">
+												
+													채용중
+																											
+												 
+											</td>
+											<td>
+												
+													풀타임
+												
+													
+												
+													
+												
+											</td>
+											<td>2026.11.26</td>
+											<td class="">586</td>
+											
+										</tr>
+									
+										<tr>
+											<td class="">26</td>
+											<td class="subject">
+												<a 
+													class="subject_title" 
+													onclick="javascript:fn_detail('1795593001795')"
+													href="#"
+													>
+														
+														[회계법인 창천]수습회계사 정기 채용
+												</a>											
+											</td>
+											<td class="txt_l">회계법인 창천 중부지점</td>
+											<td class="txt_l">
+												<!-- 시도 -->
+												
+												 
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+														충남
+														
+													
+												
+													
+												
+													
+												
+												&nbsp
+												<!-- 세부지역 -->
+												
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														천안시 동남구
+													
+														
+													
+														
+													
+														
+													
+														
+													
+												
+											</td>
+											<td class="">
+												
+													채용중
+																											
+												 
+											</td>
+											<td>
+												
+													풀타임
+												
+													
+												
+													
+												
+											</td>
+											<td>2026.11.25</td>
+											<td class="">567</td>
+											
+										</tr>
+									
+										<tr>
+											<td class="">25</td>
+											<td class="subject">
+												<a 
+													class="subject_title" 
+													onclick="javascript:fn_detail('1795590166115')"
+													href="#"
+													>
+														
+														[이촌회계법인] 수습공인회계사 파트타임 채용
+												</a>											
+											</td>
+											<td class="txt_l">이촌회계법인</td>
+											<td class="txt_l">
+												<!-- 시도 -->
+												
+												 
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+														서울
+														
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+												&nbsp
+												<!-- 세부지역 -->
+												
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														영등포구
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+												
+											</td>
+											<td class="">
+												
+													채용중
+																											
+												 
+											</td>
+											<td>
+												
+													
+												
+													파트타임
+												
+													
+												
+											</td>
+											<td>2026.11.25</td>
+											<td class="">841</td>
+											
+										</tr>
+									
+										<tr>
+											<td class="">24</td>
+											<td class="subject">
+												<a 
+													class="subject_title" 
+													onclick="javascript:fn_detail('1795572934794')"
+													href="#"
+													>
+														
+														[한국신용평가] 정규직 연구원(Analyst) 채용(수습 미수료 회계사)
+												</a>											
+											</td>
+											<td class="txt_l">한국신용평가(주)</td>
+											<td class="txt_l">
+												<!-- 시도 -->
+												
+												 
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+														서울
+														
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+												&nbsp
+												<!-- 세부지역 -->
+												
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														영등포구
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+												
+											</td>
+											<td class="">
+												
+													채용중
+																											
+												 
+											</td>
+											<td>
+												
+													풀타임
+												
+													
+												
+													
+												
+											</td>
+											<td>2026.11.25</td>
+											<td class="">994</td>
+											
+										</tr>
+									
+										<tr>
+											<td class="">23</td>
+											<td class="subject">
+												<a 
+													class="subject_title" 
+													onclick="javascript:fn_detail('1795142149072')"
+													href="#"
+													>
+														
+														[EY한영] 감사부문 감사지원팀 CoE ADC_Audit 인턴 채용
+												</a>											
+											</td>
+											<td class="txt_l">한영회계법인</td>
+											<td class="txt_l">
+												<!-- 시도 -->
+												
+												 
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+														서울
+														
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+												&nbsp
+												<!-- 세부지역 -->
+												
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														영등포구
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+												
+											</td>
+											<td class="">
+												
+													채용중
+																											
+												 
+											</td>
+											<td>
+												
+													풀타임
+												
+													
+												
+													
+												
+											</td>
+											<td>2026.11.20</td>
+											<td class="">1631</td>
+											
+										</tr>
+									
+										<tr>
+											<td class="">22</td>
+											<td class="subject">
+												<a 
+													class="subject_title" 
+													onclick="javascript:fn_detail('1795134779617')"
+													href="#"
+													>
+														
+														[한울회계법인] 4본부 수습회계사 모집
+												</a>											
+											</td>
+											<td class="txt_l">한울회계법인</td>
+											<td class="txt_l">
+												<!-- 시도 -->
+												
+												 
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+														서울
+														
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+												&nbsp
+												<!-- 세부지역 -->
+												
+													
+														
+													
+														강남구
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+												
+											</td>
+											<td class="">
+												
+													채용중
+																											
+												 
+											</td>
+											<td>
+												
+													
+												
+													파트타임
+												
+													
+												
+											</td>
+											<td>2026.11.20</td>
+											<td class="">1596</td>
+											
+										</tr>
+									
+										<tr>
+											<td class="">21</td>
+											<td class="subject">
+												<a 
+													class="subject_title" 
+													onclick="javascript:fn_detail('1795070193586')"
+													href="#"
+													>
+														
+														[삼덕회계법인] 수습 / 경력 회계사님을 모집합니다.
+												</a>											
+											</td>
+											<td class="txt_l">삼덕회계법인</td>
+											<td class="txt_l">
+												<!-- 시도 -->
+												
+												 
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+														서울
+														
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+												&nbsp
+												<!-- 세부지역 -->
+												
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														종로구
+													
+														
+													
+														
+													
+												
+											</td>
+											<td class="">
+												
+													채용중
+																											
+												 
+											</td>
+											<td>
+												
+													풀타임
+												
+													
+												
+													
+												
+											</td>
+											<td>2026.11.19</td>
+											<td class="">1351</td>
+											
+										</tr>
+									
+										<tr>
+											<td class="">20</td>
+											<td class="subject">
+												<a 
+													class="subject_title" 
+													onclick="javascript:fn_detail('1795006898094')"
+													href="#"
+													>
+														
+														[회계법인 예광] 감사 시즌 사무보조(조회서 업무) 단기 아르바이트 (2027.1.4~3.12)
+												</a>											
+											</td>
+											<td class="txt_l">회계법인 예광</td>
+											<td class="txt_l">
+												<!-- 시도 -->
+												
+												 
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+														서울
+														
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+												&nbsp
+												<!-- 세부지역 -->
+												
+													
+														
+													
+														강남구
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+												
+											</td>
+											<td class="">
+												
+													채용중
+																											
+												 
+											</td>
+											<td>
+												
+													
+												
+													파트타임
+												
+													
+												
+											</td>
+											<td>2026.11.18</td>
+											<td class="">1458</td>
+											
+										</tr>
+									
+										<tr>
+											<td class="">19</td>
+											<td class="subject">
+												<a 
+													class="subject_title" 
+													onclick="javascript:fn_detail('1792479235002')"
+													href="#"
+													>
+														
+														[리드넘버 회계법인] 수습 회계사 채용 (5,400)
+												</a>											
+											</td>
+											<td class="txt_l">리드넘버 회계법인</td>
+											<td class="txt_l">
+												<!-- 시도 -->
+												
+												 
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+														서울
+														
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+												&nbsp
+												<!-- 세부지역 -->
+												
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														구로구
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+														
+													
+												
+											</td>
+											<td class="">
+												
+													채용중
+																											
+												 
+											</td>
+											<td>
+												
+													풀타임
+												
+													
+												
+													
+												
+											</td>
+											<td>2026.11.18</td>
+											<td class="">860</td>
+											
+										</tr>
+									
+										<tr>
+											<td class="">18</td>
+											<td class="subject">
+												<a 
+													class="subject_title" 
+													onclick="javascript:fn_detail('1794892548831')"
+													href="#"
+													>
+														
+														[카카오뱅크] 세무 업무 담당자(계약직) 채용
+												</a>											
+											</td>
+											<td class="txt_l">카카오뱅크</td>
+											<td class="txt_l">
+												<!-- 시도 -->
+												
+												 
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+														지역무관
+														
+															
+														
+													
+												
+												&nbsp
+												<!-- 세부지역 -->
+												
+											</td>
+											<td class="">
+												
+													채용중
+																											
+												 
+											</td>
+											<td>
+												
+													풀타임
+												
+													
+												
+													
+												
+											</td>
+											<td>2026.11.17</td>
+											<td class="">1418</td>
+											
+										</tr>
+									
+										<tr>
+											<td class="">17</td>
+											<td class="subject">
+												<a 
+													class="subject_title" 
+													onclick="javascript:fn_detail('1793626836989')"
+													href="#"
+													>
+														
+														[대현회계법인] 풀타임 수습회계사 모집(25, 26년 합격자)
+												</a>											
+											</td>
+											<td class="txt_l">대현회계법인</td>
+											<td class="txt_l">
+												<!-- 시도 -->
+												
+												 
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+														서울
+														
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+												&nbsp
+												<!-- 세부지역 -->
+												
+											</td>
+											<td class="">
+												
+													채용중
+																											
+												 
+											</td>
+											<td>
+												
+													풀타임
+												
+													
+												
+													
+												
+											</td>
+											<td>2026.11.16</td>
+											<td class="">1757</td>
+											
+										</tr>
+									
+										<tr>
+											<td class="">16</td>
+											<td class="subject">
+												<a 
+													class="subject_title" 
+													onclick="javascript:fn_detail('1794834204296')"
+													href="#"
+													>
+														
+														[한미회계법인] 수습공인회계사 파트타임 채용
+												</a>											
+											</td>
+											<td class="txt_l">한미회계법인</td>
+											<td class="txt_l">
+												<!-- 시도 -->
+												
+												 
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+														서울
+														
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+												&nbsp
+												<!-- 세부지역 -->
+												
+											</td>
+											<td class="">
+												
+													
+													채용완료														
+												 
+											</td>
+											<td>
+												
+													
+												
+													파트타임
+												
+													
+												
+											</td>
+											<td>2026.11.16</td>
+											<td class="">1836</td>
+											
+										</tr>
+									
+										<tr>
+											<td class="">15</td>
+											<td class="subject">
+												<a 
+													class="subject_title" 
+													onclick="javascript:fn_detail('1794792513870')"
+													href="#"
+													>
+														
+														[AIP벤처파트너스] 펀드관리팀 모집
+												</a>											
+											</td>
+											<td class="txt_l">에이아이피벤처파트너스(주)</td>
+											<td class="txt_l">
+												<!-- 시도 -->
+												
+												 
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+														서울
+														
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+												&nbsp
+												<!-- 세부지역 -->
+												
+											</td>
+											<td class="">
+												
+													채용중
+																											
+												 
+											</td>
+											<td>
+												
+													풀타임
+												
+													
+												
+													
+												
+											</td>
+											<td>2026.11.16</td>
+											<td class="">1200</td>
+											
+										</tr>
+									
+										<tr>
+											<td class="">14</td>
+											<td class="subject">
+												<a 
+													class="subject_title" 
+													onclick="javascript:fn_detail('1794753411069')"
+													href="#"
+													>
+														
+														[동남회계법인] 수습공인회계사 채용 
+												</a>											
+											</td>
+											<td class="txt_l">동남회계법인</td>
+											<td class="txt_l">
+												<!-- 시도 -->
+												
+												 
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+														서울
+														
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													
+												
+												&nbsp
+												<!-- 세부지역 -->
+												
+											</td>
+											<td class="">
+												
+													채용중
+																											
+												 
+											</td>
+											<td>
+												
+													풀타임
+												
+													
+												
+													
+												
+											</td>
+											<td>2026.11.15</td>
+											<td class="">1720</td>
+											
+										</tr>
+										
+									
+								</tbody>
+							</table>
+						</div>
+						<div class="btn_wrap_table">
+							
+						</div>
+						<!-- //article_last -->
+						<div class="article article_last">
+							<div class="paging" id="pagingArea">
+							</div> <!-- //paging -->
+						</div><!-- //article -->
+					</div> <!-- //sec_01 -->
+								
+</div>
+</body>
+</html>
+

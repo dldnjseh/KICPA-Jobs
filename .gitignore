@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+data/kakao_token.json
+data/*.tmp
+_site/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+.idea/
+web/api/

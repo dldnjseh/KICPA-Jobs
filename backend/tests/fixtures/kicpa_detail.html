@@ -1,0 +1,567 @@
+
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>한국공인회계사회</title>
+	<link rel="stylesheet" href="/kicpa/res/krhome/css/reset.css;jsessionid=98A27FD0A1ED0F3E4619A70837C8B70E.tomcat-portal1" />
+	<link rel="stylesheet" href="/kicpa/res/krhome/css/nav.css;jsessionid=98A27FD0A1ED0F3E4619A70837C8B70E.tomcat-portal1" />
+	<link rel="stylesheet" href="/kicpa/res/krhome/css/sub.css;jsessionid=98A27FD0A1ED0F3E4619A70837C8B70E.tomcat-portal1" />
+	<script type="text/javascript" src="/kicpa/res/krhome/js/jquery-1.9.1.js;jsessionid=98A27FD0A1ED0F3E4619A70837C8B70E.tomcat-portal1"></script>
+	<script type="text/javascript" src="/kicpa/res/krhome/js/jquery.dotdotdot.js;jsessionid=98A27FD0A1ED0F3E4619A70837C8B70E.tomcat-portal1"></script>
+	<script type="text/javascript" src="/kicpa/res/krhome/js/jquery.bxslider.js;jsessionid=98A27FD0A1ED0F3E4619A70837C8B70E.tomcat-portal1"></script>
+	<script type="text/javascript" src="/kicpa/res/krhome/js/jquery.fancybox.min.js;jsessionid=98A27FD0A1ED0F3E4619A70837C8B70E.tomcat-portal1"></script>
+	<script type="text/javascript" src="/kicpa/res/krhome/js/run.js;jsessionid=98A27FD0A1ED0F3E4619A70837C8B70E.tomcat-portal1"></script>
+	
+	
+ 
+	<script type="text/javascript">
+		// 이전글 / 다음글 클릭시 detail 화면으로 넘어감
+		function fn_detail(bltnNo){
+			$("#detailForm > #ijIdNum").val(bltnNo);
+			$("#detailForm").submit();
+		}
+		//목록 클릭시
+		function fn_list(){
+			$("#paramSearchform").submit();
+		}
+		//input 만들기
+		function fn_form_html(form_id, type, input_id, value){
+			var q = '\''
+			var input = ""
+			+"<input"
+			+" type="+q+type+q
+			+" id="+q+input_id+q
+			+" name="+q+input_id+q
+			+" value="+q+value+q+"/>";
+			$(form_id).append(input);
+		}
+		//form 안에 중복되는 input 값 넣기
+		function fn_make_form(form_id){
+			fn_form_html(form_id,"hidden","listCnt","20");
+			fn_form_html(form_id,"hidden","ijIdNum","1795768309528");
+			fn_form_html(form_id,"hidden","page","");
+			fn_form_html(form_id,"hidden","srhType","");
+			fn_form_html(form_id,"hidden","srhKey","");
+			fn_form_html(form_id,"hidden","searchIjArea",""); 		// 0000
+			fn_form_html(form_id,"hidden","searchArea",""); 			// 00__
+			fn_form_html(form_id,"hidden","ijCareer","");
+			fn_form_html(form_id,"hidden","ijLastschool","");
+			fn_form_html(form_id,"hidden","ijPay","");
+			fn_form_html(form_id,"hidden","ijEmpSep","");
+			fn_form_html(form_id,"hidden","ijCoSep","");
+			fn_form_html(form_id,"hidden","searchAreaBack","");	// __00
+			fn_form_html(form_id,"hidden","ijJobSep","1");
+			fn_form_html(form_id,"hidden","ijJobTermSep","");
+			fn_form_html(form_id,"hidden","area","09");
+			fn_form_html(form_id,"hidden","ijIntId","");
+			fn_form_html(form_id,"hidden","ijWname","");
+		}
+		
+		$(document).ready(function() {
+			//iframe resizing
+			parent.fn_childIframeAutoresize(parent.document.getElementById(window.name),parseInt($("#sub_contents").height()));
+			parent.fn_scrollTop();
+			//화면 요소가 모두 그려진 뒤(이미지·폰트 로딩 포함) 높이가 달라질 수 있으므로 한 번 더 iframe 크기를 맞춘다
+			$(window).on("load", function(){
+				try {
+					parent.fn_childIframeAutoresize(parent.document.getElementById(window.name),parseInt($("#sub_contents").height()));
+				} catch (e) {}
+			});
+			//form_input 안에 만들어 주기
+			fn_make_form("#detailForm");
+			fn_make_form("#paramSearchform");
+			fn_make_form("#modifyForm");
+			fn_make_form("#deleteOkFrom");
+			fn_form_html("#deleteOkFrom","hidden","delFileIds","");
+		});
+		// 이전글 / 다음글 클릭시 detail 화면으로 넘어감
+		function fn_detail(bltnNo){
+			$("#detailForm > #ijIdNum").val(bltnNo);
+			$("#detailForm").submit();
+		}
+		//수정버튼 클릭시
+		function fn_modify(){
+			$("#modifyForm").submit();
+		}
+		//재공지버튼 클릭시
+		function fn_republish(){
+			parent.fn_layerConfirm({ msg: '동일한 구인정보 내용으로 최상단에 게시하시겠습니까?', callback:function(){
+				var url = "/home/jobOffrSrchGnrl/republish.face;jsessionid=98A27FD0A1ED0F3E4619A70837C8B70E.tomcat-portal1";
+				$.ajax({
+			           type:"POST",
+			           url:url,
+			           data:$("#deleteOkFrom").serialize(),
+			           dataType:"JSON", 
+			           success : function(json) {
+			                 // 통신이 성공적으로 이루어졌을 때 이 함수를 타게 된다.
+				             if(json.status == "success"){    
+			                 	 parent.fn_layerAlert({type:'success',msg:'재공지가 완료되었습니다.', callback:function(){
+			                 		 $("#paramSearchform").submit();
+			                 	 }});
+				             }else{
+				            	 parent.fn_layerAlert({type:'error',msg:"에러 발생"});
+				             }
+			           }
+						,error:function(request,status,error)
+				        {
+							parent.fn_layerAlert({type:'error',msg:"code:"+request.status+"\nmessage:"+request.responseText+"\nerror:"+error});
+				        } 
+				});
+			}})
+		}
+		//목록 클릭시
+		function fn_list(){
+			$("#paramSearchform").submit();
+		}
+		// 첨부파일 다운로드
+		function fn_downloadFile(fileId,fileNm,fileMask){
+			$("#downloadForm > #fileId").val(fileId);
+			$("#downloadForm > #fileNm").val(fileNm);
+			$("#downloadForm > #fileMask").val(fileMask);
+			$("#downloadForm").submit();
+		}
+		//삭제할 파일 설정
+		function delete_file(){
+			//삭제할 파일 설정
+			var fileId = "";
+			
+				fileId += "31631";
+				fileId += "|";
+			
+			$("input[name=delFileIds]").val(fileId);
+		}
+		// 삭제 버튼 클릭시
+		function fn_delete_ok(){
+			delete_file();
+			parent.fn_layerConfirm({ msg: '삭제하시겠습니까?', callback:function(){
+				var url = "/home/jobOffrSrchGnrl/deleteOk.face;jsessionid=98A27FD0A1ED0F3E4619A70837C8B70E.tomcat-portal1";
+				$.ajax({
+			           type:"POST",
+			           url:url,
+			           data:$("#deleteOkFrom").serialize(),
+			           dataType:"JSON", 
+			           success : function(json) {
+			                 // 통신이 성공적으로 이루어졌을 때 이 함수를 타게 된다.
+				             if(json.status == "success"){    
+			                 	 parent.fn_layerAlert({type:'success',msg:'삭제가 완료되었습니다.', callback:function(){
+			                 		 $("#paramSearchform").submit();
+			                 	 }});
+				             }else{
+				            	 parent.fn_layerAlert({type:'error',msg:"에러 발생"});
+				             }
+			           }
+						,error:function(request,status,error)
+				        {
+							parent.fn_layerAlert({type:'error',msg:"code:"+request.status+"\nmessage:"+request.responseText+"\nerror:"+error});
+				        } 
+				});
+			}})
+		}	
+	</script>
+
+</head>
+<body>
+
+ 
+<form id="detailForm" name="detailForm" method="post" action="/home/jobOffrSrchGnrl/detail.face;jsessionid=98A27FD0A1ED0F3E4619A70837C8B70E.tomcat-portal1"></form>
+<form id="modifyForm" name="modifyForm" method="post" action="/home/jobOffrSrchGnrl/modify.face;jsessionid=98A27FD0A1ED0F3E4619A70837C8B70E.tomcat-portal1"></form>
+<form id="listForm" name="listForm" method="post" action="/home/jobOffrSrchGnrl/list.face;jsessionid=98A27FD0A1ED0F3E4619A70837C8B70E.tomcat-portal1"></form>
+<form id="deleteOkFrom" name="deleteOkFrom" method="post"></form>
+<form id="paramSearchform" name="paramSearchform" method="post" action="/home/jobOffrSrchGnrl/list.face;jsessionid=98A27FD0A1ED0F3E4619A70837C8B70E.tomcat-portal1"></form>
+<div class="con_article" id="sub_contents">
+					<div class="article">
+						<h3>구인정보</h3>
+						<table class="table_st02 table_st02_write" summary="게시판 뷰">
+							<caption>게시판 뷰</caption>
+							<colgroup>
+								<col width="120px">
+								<col width="auto">
+								<col width="120px">
+								<col width="auto">
+							</colgroup>
+							<tbody>
+								<tr>
+									<th class="txt_l">제목</th>
+									<td colspan="3" class="txt_left last"><strong>[BDO성현회계법인] 3~4년차 KICPA 채용</strong></td>
+								</tr>
+								<tr>
+									<th class="txt_l">회사구분</th>
+									<td class="txt_l">
+										
+											회계법인
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+									</td>
+									<th class="txt_l">회사명</th>
+									<td class="txt_l">BDO 성현회계법인</td>
+								</tr>	
+								<tr>
+									<th class="txt_l">담당자</th>
+									<td class="txt_l">서동건<a href="mailTo:dongkun.seo@bdo.kr" class="mail">메일보내기</a></td>
+									<th class="txt_l">직위</th>
+									<td class="txt_l">
+										
+										
+											파트너
+										
+									</td>
+								</tr>
+								<tr>
+									<th class="txt_l">전화번호</th>
+									<td class="txt_l">
+										02-513-0206
+										
+									</td>
+									<th class="txt_l">팩스</th>
+									<td class="txt_l">
+										
+											-
+										
+										
+									</td>
+								</tr>
+								<tr>
+									<th class="txt_l">이메일</th>
+									<td class="txt_l">dongkun.seo@bdo.kr</td>
+									<th class="txt_l">홈페이지</th>
+									<td class="txt_l">
+										
+										
+											https://www.bdo.kr/ko-kr/home-ko
+										
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div><!-- //article -->
+					<div class="article">
+						<h3>채용조건</h3>
+						<table class="table_st02 table_st02_write" summary="게시판 뷰">
+							<caption>게시판 뷰</caption>
+							<colgroup>
+								<col width="120px">
+								<col width="auto">
+								<col width="120px">
+								<col width="auto">
+							</colgroup>
+							<tbody>	
+								<!-- c:if test="false" -->	
+									<tr>
+										<th class="txt_l">채용인원</th>
+										<td class="txt_l">
+											
+											
+												0
+											
+										</td>
+										<th class="txt_l">고용형태</th>
+										<td class="txt_l">
+											
+											
+												
+													
+												
+													
+												
+													
+												
+													
+												
+													Full Time
+												
+													
+												
+													
+												
+											
+										</td>
+									</tr>	
+								<!-- /c:if -->						
+								<tr>
+									<th class="txt_l">근무지역</th>
+									<td class="txt_l">
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+													서울
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+										
+										
+											
+										
+											
+													강남구
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+									</td>
+									<th class="txt_l">경력</th>
+									<td class="txt_l">
+										
+											
+										
+											
+										
+											
+										
+											3~5년
+										
+											
+										
+											
+										
+									</td>
+								</tr>	
+								<tr>
+									<th class="txt_l">급여조건</th>
+									<td class="txt_l">
+										
+											협의 후 결정
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+									</td>
+									<th class="txt_l">학력</th>
+									<td class="txt_l">
+										
+											무관
+										
+											
+										
+											
+										
+											
+										
+											
+										
+									</td>
+								</tr>
+								<tr>
+									<th class="txt_l">마감일</th>
+									<td class="txt_l">2026.12.31</td>
+									<th class="txt_l">첨부파일</th>
+									<td class="txt_l">
+										
+											<img src="/kicpa/res/krhome/img/bul_07.png" style="vertical-align: baseline;">
+											<a href="#" onclick="javascript: fn_downloadFile('31631','입사지원서_지원부문_성명(2026).docx','1795768296938.docx');">입사지원서_지원부문_성명(2026).docx</a><br/>
+										
+									</td>
+								</tr>
+								<tr>
+									<th class="txt_l">구직완료구분</th>
+									<td class="txt_l" colspan="3">채용중</td>
+								</tr>
+								
+								
+								
+							</tbody>
+						</table>
+					</div><!-- //article -->
+					
+						<div class="article">
+							<h3>내용</h3>
+							<table class="table_st02 table_st02_write" summary="게시판 뷰">
+								<caption>게시판 뷰</caption>
+								<colgroup>
+									<col width="auto">
+								</colgroup>
+								<tbody>
+									<tr>
+										<td class="txt_left last">
+											<pre class="txt_infor" style="white-space: pre-wrap;">			<pre class="txt_infor" style="white-space: pre-wrap;"><center><a href="http://www.bdo.kr" target=_blank ><img src="https://i.ibb.co/XLc4rxH/BDO.png" width=216 height=49 alt="BDO성현회계법인" border=0></a></center>
+
+BDO성현회계법인은 세계 5위 회계법인 네트워크인 BDO 인터내셔널의 한국 멤버펌으로, 전세계 169개국 1,800 사무소에서 119,611명의 전문가 그룹이 서로 긴밀히 협력하여 BDO 글로벌 차원에서의 일관된 운영 원칙 및 기준을 준수하고 있습니다.
+
+BDO성현은 전국 4개 본 지사에 약 300명의 임직원을 보유, 25년 기준 559억원 매출을 달성하였고 주권상장법인 감사인등록 기준에 정하는 '나' 등급으로 국내외에서 산업별  Leading Firm으로 도약하고 있습니다. 
+
+해마다 괄목할 만한 성장을 이루고 있는 BDO성현은 이러한 성장의 과실을 구성원에 대한 충분한 성과보상과 지속적인 교육, 자율적이고 협조적인 문화, 적시의 효율적인 시스템 구축 등을 위해 적극 재투자하고 있습니다. 
+
+BDO성현은 더 높은 목표를 향해 나아가고, 그 과정에서 여러분의 꿈을 이룰 수 있도록 도울 것입니다.  
+
+<font color=#0030DB>BDO성현 홍보영상 : https://youtu.be/XyMcZ7-uURs</font>
+
+
+<b><FONT color=#003399>1. 모집부문: 메일 제목에 3~4년차 KICPA 기재</font></b>
+- PA/감사/내부회계/Valuation
+
+<b><FONT color=#003399>2. 채용인원 </font></b>
+ - O명
+
+<b><FONT color=#003399>3. 지원자격</font></b>
+- KICPA
+- 경력 3~4년차
+- Big4 회계법인 출신 우대
+
+<b><FONT color=#003399>4. 급여 및 처우</font></b>
+ - Big4 수준으로 협의 후 결정
+ - 재량근로시간제 운영(연차유급휴가와는 별도 추가 보상휴가 및 휴가비 지원)
+ - 콘도(대명리조트) 회원권 이용 가능
+ - 건강검진비 지원
+ - 연말 장기근속자 및 올해의 성현인상 상패 및 상금 지급
+ - 노트북, 야근식대, 택시비 및 출장 기타경비 지원, 휴대폰 통신비 보조금 지원
+ - 교육비, 경조금, 다양한 간식 상시 구비 
+
+<b><FONT color=#003399>5. 근무지 </font></b>
+ - 서울본사(강남구 대치동)
+
+<b><FONT color=#003399>6. 지원방법 </font></b>
+ - 입사지원서(첨부파일)를 pdf 형식으로 이메일(dongkun.seo@bdo.kr) 로 접수 
+
+<b><FONT color=#003399>7. 서울 사무실 전경 </font></b>
+
+<img src="https://i.ibb.co/Y2Yzr2d/bdo-seoul-001.jpg" alt="1" border="0">
+
+<img src="https://i.ibb.co/GM7pHjg/2.jpg" alt="2" border="0">
+
+<img src="https://i.ibb.co/TqTcH6D/3.jpg" alt="3" border="0">
+
+<img src="https://i.ibb.co/qdnLX1q/4.jpg" alt="4" border="0">
+
+
+			</pre>
+</pre>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div><!-- //article -->
+					
+					
+					
+					
+					<div class="article article_last">
+							<table class="table_st02" summary="Press Releases">
+								<caption>게시판</caption>
+								<colgroup>
+									<col width="120px">
+									<col width="auto">
+									<col width="130px">
+								</colgroup>
+								<tbody>
+								
+								
+								</tbody>
+							</table> <!-- //table -->
+							<div class="btn_wrap_table">
+								<button class="fl btn btn_st01" onclick="javascript:fn_list()">목록</button>
+								
+							</div>
+						</div><!-- //article -->
+				</div><!-- con_article -->
+			
+	<form id="downloadForm" name="downloadForm" method="post" target="invisible" action="/home/jobOffrSrchGnrl/download.face">
+		<input type="hidden" id="fileId"  name="fileId" />
+		<input type="hidden" id="fileNm"  name="fileNm" />
+		<input type="hidden" id="fileMask"  name="fileMask" />
+	</form>
+	<iframe name='invisible' frameborder="0" width="0" height="0"></iframe>
+</body>
+</html>
