@@ -81,6 +81,8 @@
   $("sort").addEventListener("change", (e) => { state.sort = e.target.value; store.set("sort", state.sort); render(); });
 
   state.active = new Set(store.get("sources", []));
+  // 카카오 요약 알림의 "전체 보기" 링크(#new)로 들어오면 새 공고만 표시
+  if (location.hash === "#new") { state.newOnly = true; $("newOnly").checked = true; }
   state.sort = store.get("sort", "recent");
   $("sort").value = state.sort;
 
@@ -94,7 +96,7 @@
         : "";
       renderChips();
       render();
-      if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+      if (location.hash.startsWith("#job-")) document.querySelector(location.hash)?.scrollIntoView();
     })
     .catch(() => { $("meta").textContent = "공고를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."; });
 })();

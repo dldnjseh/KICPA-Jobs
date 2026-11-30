@@ -95,9 +95,9 @@ def test_first_run_does_not_notify(tmp_path, monkeypatch):
     monkeypatch.setattr(notify.kakao, "is_configured", lambda: True)
     monkeypatch.setattr(notify.kakao, "access_token", lambda: "T")
     monkeypatch.setattr(notify.kakao, "send_text", lambda tok, text, url, *a: sent.append((text, url)))
-    st.upsert(RawJob("jobkorea", "10", "신입 공인회계사 모집", "B회계법인", "u2"), "2026-11-30T01:00:00+00:00")
+    st.upsert(RawJob("jobkorea", "10", "경력 공인회계사 모집", "B회계법인", "u2"), "2026-11-30T01:00:00+00:00")
     assert notify.notify_new(st) == 1
-    assert "신입 공인회계사 모집" in sent[0][0] and "#job-" in sent[0][1]
+    assert "경력 공인회계사 모집" in sent[0][0] and "#job-" in sent[0][1]
     assert len(sent[0][0]) <= 200
 
 
@@ -122,3 +122,62 @@ def test_expired_postings_are_not_readded(tmp_path, monkeypatch):
     r2 = col.run_collect(st)
     assert [j.title for j in r1.new_jobs] == ["수습회계사"]
     assert r2.new_jobs == [] and r2.pruned == 0
+
+
+@pytest.mark.parametrize(
+    "career,title,source,expected",
+    [
+        ("5~10년", "경력회계사 채용", "kicpa_cpa", True),
+        ("3~5년", "3~4년차 KICPA 채용", "kicpa_cpa", False),
+        ("경력5년↑", "세무팀 PM(회계사)", "saramin", True),
+        ("경력2년↑", "Tax 경력직", "saramin", False),
+        ("신입 지원 가능", "AICPA 인턴", "jobkorea", False),
+        ("무관", "[현무회계법인] 파트너(개업) 회계사 초빙", "kicpa_cpa", True),
+        ("무관", "[현대회계법인] 경력2년이상 공인회계사 모집", "kicpa_cpa", False),
+        ("", "[광교회계법인] 수습공인회계사 모집", "kicpa_trainee", False),
+        ("경력무관", "[리드넘버 회계법인] 수습 회계사 채용", "jobkorea", False),
+        ("경력 3~5년", "2026년 삼천리 회계 부문 경력사원 모집", "saramin", False),
+    ],
+)
+def test_filters(career, title, source, expected):
+    from cpajobs.filters import passes
+    from cpajobs.models import Job
+
+    job = Job(id="x", title=title, company="C", career=career, links=[{"source": source, "source_id": "1", "url": "u"}])
+    assert passes(job) is expected
+
+
+def test_daily_digest(tmp_path, monkeypatch):
+    from cpajobs.models import Job
+
+    st = Store(tmp_path / "jobs.json")
+    st.seeded = True
+    for i in range(30):
+        st.upsert(RawJob("saramin", str(i), f"경력 공인회계사 모집 {i}번 재무팀 시니어 매니저급", f"회사{i}", "u",
+                         career="경력5년↑", deadline="2026-12-31"), "2026-11-30T00:00:00+00:00")
+    st.upsert(RawJob("kicpa_trainee", "t", "수습회계사 모집", "D회계법인", "u"), "2026-11-30T00:00:00+00:00")
+    sent = []
+    monkeypatch.setattr(notify.kakao, "is_configured", lambda: True)
+    monkeypatch.setattr(notify.kakao, "access_token", lambda: "T")
+    monkeypatch.setattr(notify.kakao, "send_text", lambda tok, text, url, *a: sent.append(text))
+
+    monkeypatch.setattr(notify, "digest_due", lambda store: False)  # 17시 전: 쌓아 둠
+    assert notify.notify_digest(st) == 0 and len(st.unnotified()) == 30
+
+    monkeypatch.setattr(notify, "digest_due", lambda store: True)  # 17시 이후 첫 실행
+    n = notify.notify_digest(st)
+    assert n == len(sent) and 1 < n <= notify.MAX_INDIVIDUAL
+    assert sent[0].startswith("[회계사 채용공고]") and "새 공고 30건" in sent[0]
+    assert all(len(t) <= 200 for t in sent)
+    assert not any("수습" in t for t in sent)  # 제외 조건 공고는 알림 안 감
+    assert st.unnotified() == [] and st.last_digest
+
+
+def test_digest_due_once_per_day(tmp_path):
+    from cpajobs.text import today
+
+    st = Store(tmp_path / "jobs.json")
+    assert not notify.digest_due(st, now_kst_hour=16)
+    assert notify.digest_due(st, now_kst_hour=17)
+    st.last_digest = today().isoformat()
+    assert not notify.digest_due(st, now_kst_hour=18)

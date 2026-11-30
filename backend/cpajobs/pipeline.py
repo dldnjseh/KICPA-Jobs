@@ -6,19 +6,29 @@ from pathlib import Path
 
 from .collect import run_collect
 from .export import write_api
-from .notify import notify_new
+from .notify import notify_digest, notify_new
 from .store import Store
 
 log = logging.getLogger(__name__)
 
 
-def run_once(out_dir: Path | str | None = None, notify: bool = True, only: list[str] | None = None) -> dict:
+NOTIFY_MODES = ("daily", "instant", "off")
+
+
+def run_once(
+    out_dir: Path | str | None = None,
+    notify: bool = True,
+    only: list[str] | None = None,
+    mode: str = "daily",
+) -> dict:
+    """mode: daily = 매일 DIGEST_HOUR(기본 17시) 이후 첫 실행에 하루치 목록 전송 (나머지 실행은 쌓아 둠)
+             instant = 새 공고가 보이면 바로 전송,  off = 전송 없이 '본 것'으로 처리"""
     store = Store()
     result = run_collect(store, only=only)
     sent = 0
-    if notify:
+    if notify and mode != "off":
         try:
-            sent = notify_new(store)
+            sent = notify_digest(store) if mode == "daily" else notify_new(store)
         except Exception:
             # 알림이 실패해도 수집 결과는 저장 (다음 실행에 다시 시도)
             log.exception("카카오 알림 실패")

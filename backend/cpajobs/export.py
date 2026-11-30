@@ -22,7 +22,7 @@ PUBLIC_FIELDS = ("id", "title", "company", "location", "career", "employment", "
 
 def public_payload(store: Store) -> dict:
     jobs = []
-    for j in store.sorted_jobs():
+    for j in store.visible_jobs():
         d = {f: getattr(j, f) for f in PUBLIC_FIELDS}
         # 같은 사이트에 재게시된 공고는 링크 하나만 노출
         by_source: dict[str, str] = {}

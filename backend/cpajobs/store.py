@@ -25,10 +25,12 @@ class Store:
         self.jobs: dict[str, Job] = {}
         self.seeded = False
         self.updated_at: str | None = None
+        self.last_digest: str | None = None  # 마지막 하루 요약 알림을 보낸 날짜 (KST, YYYY-MM-DD)
         if self.path.exists():
             data = json.loads(self.path.read_text(encoding="utf-8"))
             self.seeded = data.get("seeded", False)
             self.updated_at = data.get("updated_at")
+            self.last_digest = data.get("last_digest")
             for d in data.get("jobs", []):
                 job = Job.from_dict(d)
                 self.jobs[job.id] = job
@@ -95,7 +97,16 @@ class Store:
         return len(drop)
 
     def unnotified(self) -> list[Job]:
-        return sorted((j for j in self.jobs.values() if not j.notified), key=lambda j: j.first_seen)
+        """알림 대상: 아직 안 보냈고 노출 조건(filters.passes)을 통과한 공고."""
+        from .filters import passes
+
+        return sorted((j for j in self.jobs.values() if not j.notified and passes(j)), key=lambda j: j.first_seen)
+
+    def visible_jobs(self) -> list[Job]:
+        """웹·앱에 보여 줄 공고 (조건에 안 맞는 공고는 저장만 하고 숨김)."""
+        from .filters import passes
+
+        return [j for j in self.sorted_jobs() if passes(j)]
 
     def sorted_jobs(self) -> list[Job]:
         return sorted(
@@ -110,6 +121,7 @@ class Store:
         data = {
             "updated_at": self.updated_at,
             "seeded": self.seeded,
+            "last_digest": self.last_digest,
             "jobs": [j.to_dict() for j in self.sorted_jobs()],
         }
         tmp = self.path.with_suffix(".tmp")

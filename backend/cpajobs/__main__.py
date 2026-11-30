@@ -1,7 +1,7 @@
 """명령줄 사용법
 
-  python -m cpajobs run [--out web] [--no-notify] [--only kicpa,saramin]
-      수집 1회 + 알림. --out 을 주면 <out>/api/jobs.json 생성.
+  python -m cpajobs run [--out web] [--notify daily|instant|off] [--no-notify] [--only kicpa,saramin]
+      수집 1회 + 알림(기본: 매일 17시 이후 하루치 목록 1회). --out 을 주면 <out>/api/jobs.json 생성.
   python -m cpajobs serve [--port 8000]
       API·웹 서버 + 30분마다 자동 수집 (서버 모드)
   python -m cpajobs kakao-login
@@ -26,6 +26,8 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--out")
     r.add_argument("--no-notify", action="store_true")
     r.add_argument("--only")
+    r.add_argument("--notify", choices=["daily", "instant", "off"], default=os.environ.get("NOTIFY_MODE", "daily"),
+                   help="daily: 매일 17시 이후 하루치 목록 1회 (기본), instant: 즉시, off: 보내지 않음")
     s = sub.add_parser("serve")
     s.add_argument("--port", type=int, default=int(os.environ.get("PORT", 8000)))
     sub.add_parser("kakao-login")
@@ -35,7 +37,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "run":
         from .pipeline import run_once
 
-        summary = run_once(args.out, notify=not args.no_notify, only=args.only.split(",") if args.only else None)
+        summary = run_once(
+            args.out,
+            notify=not args.no_notify,
+            only=args.only.split(",") if args.only else None,
+            mode=args.notify,
+        )
         print(json.dumps(summary, ensure_ascii=False))
         return 1 if summary["errors"] and not summary["per_source"] else 0
 
