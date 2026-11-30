@@ -50,7 +50,7 @@ PC에 설치할 것 없이 브라우저만으로 됩니다.
 3. **카카오 로그인** 활성화 ON, **Redirect URI** 에 `https://localhost:3000/oauth` 등록
 4. **동의항목**에서 *카카오톡 메시지 전송(talk_message)* 을 사용(선택 동의)으로 설정
 5. **플랫폼 → Web** 사이트 도메인에 `https://dldnjseh.github.io` 등록 (메시지 속 링크용)
-6. (Client Secret 을 켰다면 그 값을 Secret `KAKAO_CLIENT_SECRET` 로 저장)
+6. REST API 키 상세 화면의 **클라이언트 시크릿** 값을 Secret `KAKAO_CLIENT_SECRET` 로 저장 (최근 앱은 기본으로 켜져 있어 없으면 KOE010 오류)
 
 **③ 카카오 로그인 → KAKAO_REFRESH_TOKEN 자동 저장**
 1. 아래 주소의 `REST_API_KEY` 를 내 키로 바꿔 브라우저에서 열고 로그인·동의
