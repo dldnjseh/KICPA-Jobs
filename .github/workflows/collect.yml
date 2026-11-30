@@ -3,7 +3,8 @@ name: collect
 
 on:
   schedule:
-    - cron: "*/30 * * * *"   # UTC 기준 30분마다 (GitHub 사정으로 몇 분 늦을 수 있음)
+    - cron: "*/30 * * * *"   # UTC 기준 30분마다 (GitHub 사정으로 늦거나 건너뛸 수 있음)
+    - cron: "7 8 * * *"      # 17:07 KST — 하루 요약 알림이 늦지 않도록 한 번 더
   workflow_dispatch: {}
   push:
     branches: [main]
