@@ -15,7 +15,7 @@ MAX_INDIVIDUAL = int(os.environ.get("KAKAO_MAX_MESSAGES", "10"))
 
 
 def site_url() -> str:
-    return os.environ.get("SITE_URL", "https://dldnjseh.github.io/kicpa-jobs/").rstrip("/") + "/"
+    return os.environ.get("SITE_URL", "https://dldnjseh.github.io/KICPA-Jobs/").rstrip("/") + "/"
 
 
 def format_job(job: Job) -> str:

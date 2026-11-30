@@ -6,7 +6,7 @@ plugins {
 }
 
 val apiBaseUrl: String = (project.findProperty("cpajobsApiBaseUrl") as String?)
-    ?: "https://dldnjseh.github.io/kicpa-jobs/"
+    ?: "https://dldnjseh.github.io/KICPA-Jobs/"
 
 android {
     namespace = "kr.cpajobs.app"

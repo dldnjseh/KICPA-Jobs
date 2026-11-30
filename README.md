@@ -9,7 +9,7 @@
   수집(backend/cpajobs) → 회계사 공고만 필터 → 중복 제거 → data/jobs.json 저장
         ├─ 새 공고 → 카카오톡 나에게 보내기
         └─ web/ + api/jobs.json → GitHub Pages 배포
-[웹사이트]  https://dldnjseh.github.io/kicpa-jobs/
+[웹사이트]  https://dldnjseh.github.io/KICPA-Jobs/
 [안드로이드] 같은 주소의 api/jobs.json 을 읽음
 ```
 
@@ -57,7 +57,7 @@
 ### 3. 안드로이드 앱
 `android/` 가 바뀌면 **Actions → android** 가 APK 를 만들어 **Releases → android-latest** 에 올립니다.
 휴대폰에서 `cpa-jobs.apk` 를 내려받아 설치하세요(출처를 알 수 없는 앱 허용 필요).
-앱은 `https://dldnjseh.github.io/kicpa-jobs/api/jobs.json` 을 읽습니다. 직접 빌드할 때는 Android Studio 로 `android/` 를 열고
+앱은 `https://dldnjseh.github.io/KICPA-Jobs/api/jobs.json` 을 읽습니다. 직접 빌드할 때는 Android Studio 로 `android/` 를 열고
 `android/gradle.properties` 의 `cpajobsApiBaseUrl` 을 바꾸면 됩니다.
 
 ## 로컬에서 실행해 보기
