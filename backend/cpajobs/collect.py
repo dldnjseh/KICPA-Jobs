@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from .models import Job
 from .sources import COLLECTORS
 from .store import Store, now_iso
-from .text import is_cpa_job
+from .text import is_cpa_job, today
 
 log = logging.getLogger(__name__)
 
@@ -24,6 +24,7 @@ def run_collect(store: Store, only: list[str] | None = None) -> CollectResult:
     result = CollectResult()
     seen_at = now_iso()
     known = store.known_link_ids()
+    t = today().isoformat()
     for name, collect in COLLECTORS.items():
         if only and name not in only:
             continue
@@ -37,6 +38,9 @@ def run_collect(store: Store, only: list[str] | None = None) -> CollectResult:
         for raw in raws:
             # 한공회 구인 게시판은 전부 회계사 공고. 일반 구인 사이트는 관련 공고만 남김.
             if not raw.source.startswith("kicpa") and not is_cpa_job(raw.title, raw.company):
+                continue
+            # 마감이 지났는데 목록에 남아 있는 공고는 넣지 않음 (매번 '새 공고'로 알림 가는 것 방지)
+            if raw.deadline and raw.deadline < t:
                 continue
             job, is_new = store.upsert(raw, seen_at)
             kept += 1

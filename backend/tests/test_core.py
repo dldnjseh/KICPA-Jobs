@@ -108,3 +108,17 @@ def test_public_payload_shape(tmp_path):
     p = json.loads(json.dumps(public_payload(st), ensure_ascii=False))
     assert p["count"] == 1 and "notified" not in p["jobs"][0]
     assert p["jobs"][0]["links"] == [{"source": "kicpa_cpa", "url": "u1"}]
+
+
+def test_expired_postings_are_not_readded(tmp_path, monkeypatch):
+    """마감 지난 공고가 목록에 남아 있어도 매번 새 공고로 잡히지 않아야 함."""
+    from cpajobs import collect as col
+
+    expired = RawJob("kicpa_cpa", "1", "경력회계사", "D회계법인", "u", deadline="2000-01-01")
+    live = RawJob("kicpa_cpa", "2", "수습회계사", "E회계법인", "u2", deadline="2999-12-31")
+    monkeypatch.setattr(col, "COLLECTORS", {"kicpa": lambda known_ids: [expired, live]})
+    st = Store(tmp_path / "jobs.json")
+    r1 = col.run_collect(st)
+    r2 = col.run_collect(st)
+    assert [j.title for j in r1.new_jobs] == ["수습회계사"]
+    assert r2.new_jobs == [] and r2.pruned == 0
