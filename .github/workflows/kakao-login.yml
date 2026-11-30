@@ -1,0 +1,45 @@
+# 카카오 최초 연결: 인가 코드를 넣고 실행하면 리프레시 토큰을 받아 KAKAO_REFRESH_TOKEN Secret 에 저장하고
+# 나에게 테스트 메시지를 보냅니다. (필요 Secret: KAKAO_REST_API_KEY, GH_PAT)
+name: kakao-login
+
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "카카오 로그인 후 주소창의 code= 뒤 값 (또는 주소 전체)"
+        required: true
+
+jobs:
+  login:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r backend/requirements.txt
+      - name: 토큰 발급 → Secret 저장 → 테스트 메시지
+        working-directory: backend
+        env:
+          CODE: ${{ inputs.code }}
+          KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
+          KAKAO_TOKEN_FILE: ${{ runner.temp }}/kakao_token.json
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -z "$KAKAO_REST_API_KEY" ]; then echo "::error::KAKAO_REST_API_KEY Secret 이 없습니다."; exit 1; fi
+          if [ -z "$GH_TOKEN" ]; then echo "::error::GH_PAT Secret 이 없습니다."; exit 1; fi
+          export SITE_URL="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/"
+          python - <<'PY'
+          import os
+          from cpajobs import kakao
+          code = os.environ["CODE"].strip()
+          if "code=" in code:
+              code = code.split("code=", 1)[1].split("&", 1)[0]
+          kakao.exchange_code(code)
+          kakao.send_text(kakao.access_token(), "회계사 채용공고 알림이 연결됐습니다. 새 공고가 올라오면 여기로 알려 드릴게요!", os.environ["SITE_URL"])
+          PY
+          python -c "import json,os;print(json.load(open(os.environ['KAKAO_TOKEN_FILE']))['refresh_token'])" \
+            | gh secret set KAKAO_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY"
+          echo "완료: KAKAO_REFRESH_TOKEN 저장, 테스트 메시지 전송"

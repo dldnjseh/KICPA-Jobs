@@ -35,24 +35,32 @@
 (첫 실행은 기존 공고를 등록만 하고 알림은 보내지 않습니다.)
 
 ### 2. 카카오톡 알림 (나에게 보내기)
+PC에 설치할 것 없이 브라우저만으로 됩니다.
+
+**① GH_PAT 만들기** (리프레시 토큰을 Secret 에 자동 저장·갱신하는 용도)
+1. GitHub 오른쪽 위 프로필 → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**
+2. Repository access: **Only select repositories → KICPA-Jobs**
+3. Permissions → Repository permissions → **Secrets: Read and write**
+4. Expiration 은 길게(예: 1년), 생성 후 나오는 `github_pat_...` 값을 복사
+5. 저장소 **Settings → Secrets and variables → Actions → New repository secret** 에 이름 `GH_PAT` 로 저장
+
+**② 카카오 앱 만들기**
 1. https://developers.kakao.com 로그인 → **내 애플리케이션 → 애플리케이션 추가하기**
-2. **앱 키**에서 *REST API 키* 복사
+2. **REST API 키** 복사 → 저장소 Secret `KAKAO_REST_API_KEY` 로 저장
 3. **카카오 로그인** 활성화 ON, **Redirect URI** 에 `https://localhost:3000/oauth` 등록
-4. **동의항목**에서 *카카오톡 메시지 전송(talk_message)* 을 "선택 동의"로 설정
-5. **플랫폼 → Web** 에 사이트 도메인 `https://dldnjseh.github.io` 등록 (메시지 속 링크용)
-6. 내 PC에서 리프레시 토큰 발급:
-   ```bash
-   cd backend && pip install -r requirements.txt
-   KAKAO_REST_API_KEY=<REST키> python -m cpajobs kakao-login
-   ```
-   안내된 주소를 열어 로그인 → 이동한 주소(오류 화면이어도 됨)를 통째로 붙여넣기 → 리프레시 토큰 출력
-7. 저장소 **Settings → Secrets and variables → Actions → New repository secret** 에 등록:
-   - `KAKAO_REST_API_KEY` = REST API 키
-   - `KAKAO_REFRESH_TOKEN` = 6번에서 받은 값
-   - (Client Secret 을 켰다면) `KAKAO_CLIENT_SECRET`
-   - `GH_PAT` = 리프레시 토큰 자동 갱신용 토큰. GitHub **Settings → Developer settings → Fine-grained tokens** 에서
-     이 저장소만 선택, 권한 *Secrets: Read and write* 로 발급. (없으면 약 2개월마다 6번을 다시 해야 합니다.)
-8. 테스트: `KAKAO_REST_API_KEY=... KAKAO_REFRESH_TOKEN=... python -m cpajobs kakao-test`
+4. **동의항목**에서 *카카오톡 메시지 전송(talk_message)* 을 사용(선택 동의)으로 설정
+5. **플랫폼 → Web** 사이트 도메인에 `https://dldnjseh.github.io` 등록 (메시지 속 링크용)
+6. (Client Secret 을 켰다면 그 값을 Secret `KAKAO_CLIENT_SECRET` 로 저장)
+
+**③ 카카오 로그인 → KAKAO_REFRESH_TOKEN 자동 저장**
+1. 아래 주소의 `REST_API_KEY` 를 내 키로 바꿔 브라우저에서 열고 로그인·동의
+   `https://kauth.kakao.com/oauth/authorize?client_id=REST_API_KEY&redirect_uri=https://localhost:3000/oauth&response_type=code&scope=talk_message`
+2. "사이트에 연결할 수 없음" 화면이 나오면 정상입니다. **주소창의 주소 전체를 복사** (`...?code=xxxx`)
+3. 10분 안에 저장소 **Actions → kakao-login → Run workflow** 를 누르고 복사한 주소를 붙여넣어 실행
+4. 성공하면 `KAKAO_REFRESH_TOKEN` Secret 이 자동으로 만들어지고 카톡 "나와의 채팅"에 테스트 메시지가 옵니다.
+
+리프레시 토큰은 약 2개월 유효하지만 수집 작업이 30분마다 갱신하고 `GH_PAT` 로 새 토큰을 저장하므로 다시 할 필요가 없습니다.
+(PC에서 하고 싶으면 `cd backend && KAKAO_REST_API_KEY=... python -m cpajobs kakao-login` 도 됩니다.)
 
 ### 3. 안드로이드 앱
 `android/` 가 바뀌면 **Actions → android** 가 APK 를 만들어 **Releases → android-latest** 에 올립니다.
