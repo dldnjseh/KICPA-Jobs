@@ -40,11 +40,15 @@ def notify_new(store: Store, dry_run: bool = False) -> int:
         return 0
     if not pending:
         return 0
-    if dry_run or not kakao.is_configured():
+    if dry_run:
         for j in pending:
             log.info("(알림 미전송) %s", format_job(j).replace("\n", " "))
-        if not dry_run:
-            log.warning("카카오 설정이 없어 알림을 보내지 않았습니다. 설정 후 다음 실행에 전송됩니다.")
+        return 0
+    if not kakao.is_configured():
+        # 카카오 설정 전에 올라온 공고는 쌓아 두지 않고 '본 것'으로 처리 (설정 후 새 공고부터 알림)
+        for j in pending:
+            j.notified = True
+        log.warning("카카오 설정이 없어 새 공고 %d건 알림을 건너뛰었습니다.", len(pending))
         return 0
 
     token = kakao.access_token()
