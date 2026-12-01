@@ -21,11 +21,25 @@ android {
         buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
     }
 
+    // 고정 서명키: GitHub Actions 가 Secret(ANDROID_KEYSTORE_B64)에서 꺼내 환경변수로 넘겨 줌.
+    // 없으면(로컬 빌드 등) debug 키로 서명.
+    val ksFile = System.getenv("CPAJOBS_KEYSTORE")?.let { file(it) }?.takeIf { it.exists() }
+    val ksPass = System.getenv("CPAJOBS_KEYSTORE_PASSWORD")
+    signingConfigs {
+        if (ksFile != null && ksPass != null) {
+            create("release") {
+                storeFile = ksFile
+                storePassword = ksPass
+                keyAlias = "cpajobs"
+                keyPassword = ksPass
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
-            // 서명 키 없이 바로 설치해 볼 수 있도록 debug 키로 서명 (스토어 배포 시 교체)
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
     compileOptions {

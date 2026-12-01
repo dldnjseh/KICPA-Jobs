@@ -27,6 +27,30 @@ jobs:
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
 
+      # 업데이트 때 덮어쓰기 설치가 되도록 서명키를 고정. 처음 한 번은 키를 만들어 GH_PAT 로 Secret 에 저장.
+      - name: 서명키 준비
+        if: github.event_name != 'pull_request'
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KS_PW: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          KS="$RUNNER_TEMP/release.jks"
+          if [ -z "$KS_B64" ]; then
+            if [ -z "$GH_TOKEN" ]; then echo "::warning::GH_PAT 가 없어 서명키를 저장할 수 없습니다. debug 키로 서명합니다."; exit 0; fi
+            KS_PW=$(openssl rand -base64 24 | tr -d '/+=')
+            echo "::add-mask::$KS_PW"
+            keytool -genkeypair -keystore "$KS" -alias cpajobs -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$KS_PW" -keypass "$KS_PW" -dname "CN=KICPA-Jobs" > /dev/null
+            base64 -w0 "$KS" | gh secret set ANDROID_KEYSTORE_B64 --repo "$GITHUB_REPOSITORY"
+            printf %s "$KS_PW" | gh secret set ANDROID_KEYSTORE_PASSWORD --repo "$GITHUB_REPOSITORY"
+            echo "새 서명키를 만들어 Secret 에 저장했습니다."
+          else
+            echo "$KS_B64" | base64 -d > "$KS"
+          fi
+          echo "CPAJOBS_KEYSTORE=$KS" >> "$GITHUB_ENV"
+          echo "CPAJOBS_KEYSTORE_PASSWORD=$KS_PW" >> "$GITHUB_ENV"
+
       - name: APK 빌드 (이 저장소의 GitHub Pages 주소를 API 로 사용)
         run: |
           chmod +x gradlew
