@@ -196,3 +196,14 @@ def test_industry_classify():
     assert classify("(주)맨토스파워", "[대기업] 회계사 채용") == "일반기업"
     assert classify("어떤회사", "회계사 채용", hint="헤드헌팅") == "일반기업"
     assert classify("어떤회사", "회계사 채용", hint="전자") == "제조"
+
+
+def test_clean_title_removes_firm_name():
+    from cpajobs.titles import clean_title
+    assert clean_title("[삼정KPMG] Tax 3 본부 경력직 회계사 채용", "삼정KPMG") == "Tax 3 본부 경력직 회계사 채용"
+    assert clean_title("[다산회계법인 4본부] 회계사 모집", "다산회계법인") == "[4본부] 회계사 모집"
+    assert clean_title("삼지회계법인, 개업 회계사 모집", "삼지회계법인 성수분실") == "개업 회계사 모집"
+    assert clean_title("[딜로이트 안진회계법인]세무자문부문 경력", "안진회계법인") == "세무자문부문 경력"
+    # 다른 회계법인을 말하는 문장은 건드리지 않음
+    assert clean_title("회계법인 및 자산운용사에서 수습 회계사 모집", "하나회계법인") == "회계법인 및 자산운용사에서 수습 회계사 모집"
+    assert clean_title("[대기업] 회계사 채용", "(주)맨토스파워") == "[대기업] 회계사 채용"
