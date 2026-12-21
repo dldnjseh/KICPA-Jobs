@@ -73,7 +73,8 @@ jobs:
             echo "변경 없음"
           else
             git commit -q -m "data: 공고 업데이트 $(date -u +%FT%TZ)"
-            git pull -q --rebase && git push
+            # 다른 실행이 먼저 데이터를 올렸으면 방금 수집한 내용으로 덮어씀
+            git pull -q --rebase -X theirs && git push
           fi
 
       - uses: actions/configure-pages@v5
