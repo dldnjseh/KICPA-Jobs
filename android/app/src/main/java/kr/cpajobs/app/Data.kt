@@ -21,6 +21,7 @@ data class Job(
     val id: String,
     val title: String,
     val company: String,
+    val industry: String = "",
     val location: String = "",
     val career: String = "",
     val employment: String = "",

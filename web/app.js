@@ -2,7 +2,7 @@
   const API = "api/jobs.json";
   const NEW_HOURS = 48;
   const $ = (id) => document.getElementById(id);
-  const state = { jobs: [], sources: {}, active: new Set(), q: "", newOnly: false, sort: { key: "posted", dir: -1 } };
+  const state = { jobs: [], sources: {}, active: new Set(), q: "", newOnly: false, sort: { key: "deadline", dir: 1 } };
 
   const store = {
     get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
@@ -31,7 +31,7 @@
     let items = state.jobs.filter((j) => {
       if (state.active.size && !j.links.some((l) => state.active.has(l.source))) return false;
       if (state.newOnly && !isNew(j)) return false;
-      if (q && !`${j.title} ${j.company} ${j.location} ${j.career}`.toLowerCase().includes(q)) return false;
+      if (q && !`${j.title} ${j.company} ${j.industry || ""} ${j.location} ${j.career}`.toLowerCase().includes(q)) return false;
       return true;
     });
     const { key, dir } = state.sort;
@@ -45,6 +45,7 @@
       const links = j.links.map((l) =>
         `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc((state.sources[l.source] || l.source).replace(/\s*구인.*$/, ""))}</a>`).join("");
       return `<tr id="job-${esc(j.id)}"${isNew(j) ? ' class="is-new"' : ""}>
+        <td class="c-ind">${esc(j.industry) || "-"}</td>
         <td class="c-company" title="${esc(j.company)}">${esc(j.company)}</td>
         <td class="c-title">${isNew(j) ? '<span class="badge">NEW</span>' : ""}<a href="${esc(j.links[0]?.url)}" target="_blank" rel="noopener" title="${esc(j.title)}">${esc(j.title)}</a></td>
         <td class="c-loc">${esc(j.location) || "-"}</td>
@@ -90,14 +91,14 @@
     const key = th.dataset.sort;
     const dir = state.sort.key === key ? -state.sort.dir : (key === "posted" ? -1 : 1);
     state.sort = { key, dir };
-    store.set("sort2", state.sort);
+    store.set("sort3", state.sort);
     render();
   });
 
   state.active = new Set(store.get("sources", []));
   // 카카오 요약 알림의 "전체 보기" 링크(#new)로 들어오면 새 공고만 표시
   if (location.hash === "#new") { state.newOnly = true; $("newOnly").checked = true; }
-  state.sort = store.get("sort2", state.sort);
+  state.sort = store.get("sort3", state.sort);
 
   fetch(API, { cache: "no-cache" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })

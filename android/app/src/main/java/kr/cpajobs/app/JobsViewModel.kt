@@ -22,8 +22,9 @@ data class UiState(
     val query: String = "",
     val selectedSources: Set<String> = emptySet(),
     val newOnly: Boolean = false,
-    val sortKey: SortKey = SortKey.POSTED,
-    val ascending: Boolean = false,
+    // 기본: 마감 임박순 (마감일 없는 공고는 맨 뒤)
+    val sortKey: SortKey = SortKey.DEADLINE,
+    val ascending: Boolean = true,
 ) {
     val visible: List<Job>
         get() {
@@ -31,9 +32,10 @@ data class UiState(
             val filtered = all.filter { j ->
                 (selectedSources.isEmpty() || j.links.any { it.source in selectedSources }) &&
                     (!newOnly || j.isNew()) &&
-                    (q.isEmpty() || "${j.title} ${j.company} ${j.location} ${j.career}".lowercase().contains(q))
+                    (q.isEmpty() || "${j.title} ${j.company} ${j.industry} ${j.location} ${j.career}".lowercase().contains(q))
             }
             val cmp: Comparator<Job> = when (sortKey) {
+                SortKey.INDUSTRY -> compareBy { it.industry }
                 SortKey.COMPANY -> compareBy { it.company }
                 SortKey.TITLE -> compareBy { it.title }
                 SortKey.LOCATION -> compareBy { it.location }
@@ -47,7 +49,7 @@ data class UiState(
         }
 }
 
-enum class SortKey { COMPANY, TITLE, LOCATION, CAREER, EMPLOYMENT, POSTED, DEADLINE }
+enum class SortKey { INDUSTRY, COMPANY, TITLE, LOCATION, CAREER, EMPLOYMENT, POSTED, DEADLINE }
 
 private val KST: ZoneId = ZoneId.of("Asia/Seoul")
 

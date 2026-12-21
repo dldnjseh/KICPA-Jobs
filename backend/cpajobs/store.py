@@ -66,6 +66,8 @@ class Store:
             val = getattr(raw, f)
             if val and not getattr(job, f):
                 setattr(job, f, val)
+        if raw.industry and not job.industry_hint:
+            job.industry_hint = raw.industry
         if raw.posted_at and (not job.posted_at or raw.posted_at < job.posted_at):
             job.posted_at = raw.posted_at
         # 한공회 원문이 있으면 그 제목을 대표 제목으로

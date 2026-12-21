@@ -104,10 +104,11 @@ private fun Message(text: String) {
     }
 }
 
-/** 표의 열: 제목, 폭, 정렬 기준. 회사 열은 왼쪽에 고정되고 나머지는 함께 가로로 스크롤됨 */
+/** 표의 열: 제목, 폭, 정렬 기준. 업종·회사 열은 왼쪽에 고정되고 나머지는 함께 가로로 스크롤됨 */
 private data class Col(val title: String, val width: Dp, val sort: SortKey?)
 
-private val COMPANY_COL = Col("회사", 96.dp, SortKey.COMPANY)
+private val INDUSTRY_COL = Col("업종", 64.dp, SortKey.INDUSTRY)
+private val COMPANY_COL = Col("회사", 92.dp, SortKey.COMPANY)
 private val COLS = listOf(
     Col("공고 제목", 220.dp, SortKey.TITLE),
     Col("D-day", 60.dp, SortKey.DEADLINE),
@@ -134,6 +135,8 @@ private fun JobsTable(
         stickyHeader {
             Column(Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh)) {
                 Row(Modifier.height(IntrinsicSize.Min)) {
+                    HeaderCell(INDUSTRY_COL, sortKey, ascending, onSort, firstOfKey = true)
+                    VerticalDivider(color = line)
                     HeaderCell(COMPANY_COL, sortKey, ascending, onSort, firstOfKey = true)
                     VerticalDivider(color = line)
                     Row(Modifier.horizontalScroll(hScroll)) {
@@ -186,6 +189,8 @@ private fun JobRow(job: Job, sources: Map<String, String>, hScroll: ScrollState,
             .clickable { job.links.firstOrNull()?.let { open(it.url) } },
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        Cell(INDUSTRY_COL.width, job.industry.ifBlank { "-" }, color = muted, lines = 2)
+        VerticalDivider(color = line)
         Cell(COMPANY_COL.width, job.company, weight = FontWeight.SemiBold, lines = 2)
         VerticalDivider(color = line)
         Row(Modifier.horizontalScroll(hScroll).fillMaxHeight(), verticalAlignment = Alignment.CenterVertically) {

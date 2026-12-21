@@ -184,3 +184,15 @@ def test_digest_due_once_per_day(tmp_path):
     assert notify.digest_due(st, now_kst_hour=17)
     st.last_digest = today().isoformat()
     assert not notify.digest_due(st, now_kst_hour=18)
+
+
+def test_industry_classify():
+    from cpajobs.industry import classify
+    assert classify("삼정KPMG", "Tax 본부 경력직") == "회계법인"
+    assert classify("딜로이트 안진회계법인", "x") == "회계법인"
+    assert classify("함께하는세무회계", "회계사 채용") == "세무법인"
+    assert classify("한국신용평가(주)", "연구원 채용") == "금융"
+    assert classify("퓨처컨설팅(주)", "[코스닥 상장 바이오기업] 재무회계 총괄") == "제약·바이오"
+    assert classify("(주)맨토스파워", "[대기업] 회계사 채용") == "일반기업"
+    assert classify("어떤회사", "회계사 채용", hint="헤드헌팅") == "일반기업"
+    assert classify("어떤회사", "회계사 채용", hint="전자") == "제조"

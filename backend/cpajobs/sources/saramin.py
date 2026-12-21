@@ -36,6 +36,7 @@ def parse_search(html: str) -> list[RawJob]:
         conds = [clean(s.get_text(" ")) for s in item.select(".job_condition > span")]
         date_el = item.select_one(".job_date .date")
         day_el = item.select_one(".job_day")
+        ind_el = item.select_one("a[href*='jobs/list/industry']")
         deadline_txt = clean(date_el.get_text()) if date_el else ""
         jobs.append(
             RawJob(
@@ -49,6 +50,7 @@ def parse_search(html: str) -> list[RawJob]:
                 employment=conds[3] if len(conds) > 3 else "",
                 deadline=None if ("상시" in deadline_txt or "채용시" in deadline_txt) else parse_date(deadline_txt),
                 posted_at=parse_date(day_el.get_text()) if day_el else None,
+                industry=clean(ind_el.get_text()) if ind_el else "",
             )
         )
     return jobs
@@ -78,6 +80,7 @@ def parse_api(data: dict) -> list[RawJob]:
                 employment=clean(pos.get("job-type", {}).get("name", "")),
                 deadline=_ts_to_date(exp_ts) if str(j.get("close-type", {}).get("code")) == "1" else None,
                 posted_at=_ts_to_date(j.get("posting-timestamp")),
+                industry=clean(pos.get("industry", {}).get("name", "")),
             )
         )
     return jobs

@@ -19,6 +19,7 @@ class RawJob:
     employment: str = ""  # 고용형태 (정규직, Full Time 등)
     deadline: Optional[str] = None  # YYYY-MM-DD, 상시채용이면 None
     posted_at: Optional[str] = None  # YYYY-MM-DD
+    industry: str = ""  # 사이트가 주는 업종 (사람인 등), 없으면 빈 값
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -39,6 +40,7 @@ class Job:
     first_seen: str = ""  # ISO8601 (UTC)
     last_seen: str = ""
     notified: bool = False
+    industry_hint: str = ""  # 사이트가 준 업종 (분류 보조용)
     links: list[dict] = field(default_factory=list)  # [{source, source_id, url}]
 
     def to_dict(self) -> dict:

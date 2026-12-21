@@ -65,7 +65,7 @@ select { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); ba
   overflow: auto; max-height: calc(100vh - 150px);
   border: 1px solid var(--line); border-radius: 8px; background: var(--card); margin: 8px 0 24px;
 }
-.grid { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 1080px; font-size: .86rem; }
+.grid { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 1160px; font-size: .86rem; }
 .grid th, .grid td {
   border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
   padding: 7px 10px; text-align: left; vertical-align: middle; white-space: nowrap;
@@ -89,7 +89,13 @@ select { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); ba
   max-width: 170px; overflow: hidden; text-overflow: ellipsis; font-weight: 600;
   box-shadow: 1px 0 0 var(--line);
 }
-.grid thead .c-company { z-index: 3; background: var(--head); }
+/* 업종·회사 열은 가로 스크롤해도 왼쪽에 고정 */
+.grid .c-ind {
+  position: sticky; left: 0; z-index: 1; background: var(--card);
+  width: 96px; min-width: 96px; max-width: 96px; overflow: hidden; text-overflow: ellipsis; color: var(--muted);
+}
+.grid .c-company { left: 96px; }
+.grid thead .c-company, .grid thead .c-ind { z-index: 3; background: var(--head); }
 .grid .c-title { max-width: 400px; min-width: 260px; overflow: hidden; text-overflow: ellipsis; }
 .grid .c-title a { color: var(--text); text-decoration: none; }
 .grid .c-title a:hover { text-decoration: underline; color: var(--accent); }
@@ -107,7 +113,8 @@ select { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); ba
 @media (max-width: 600px) {
   .table-wrap { max-height: none; }
   .grid { font-size: .8rem; }
-  .grid .c-company { max-width: 92px; }
+  .grid .c-company { max-width: 88px; left: 76px; }
+  .grid .c-ind { width: 76px; min-width: 76px; max-width: 76px; }
   .grid .c-title { white-space: normal; min-width: 220px; max-width: 240px; }
   .grid th, .grid td { padding: 6px 7px; }
 }
