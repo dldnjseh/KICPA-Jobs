@@ -26,6 +26,15 @@
     return Date.now() - new Date(j.first_seen).getTime() < NEW_HOURS * 3600e3;
   };
 
+  // 머리글도 여기서 만들어 HTML·JS 버전이 어긋나도 열이 밀리지 않게 함
+  const COLUMNS = [
+    ["industry", "c-ind", "업종"], ["company", "c-company", "회사"], ["title", "c-title", "공고 제목"],
+    ["location", "c-loc", "지역"], ["career", "c-career", "경력"], ["employment", "c-emp", "고용형태"],
+    ["posted", "c-date", "등록일"], ["deadline", "c-date", "마감일"], ["deadline", "c-dday", "D-day"], [null, "c-src", "출처"],
+  ];
+  $("head").innerHTML = COLUMNS.map(([k, cls, label]) =>
+    `<th class="${cls}"${k ? ` data-sort="${k}"` : ""}>${label}</th>`).join("");
+
   function render() {
     const q = state.q.trim().toLowerCase();
     let items = state.jobs.filter((j) => {

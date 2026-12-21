@@ -6,7 +6,7 @@
   <title>회계사 채용공고 모음</title>
   <meta name="description" content="한국공인회계사회 알림마당, 사람인, 잡코리아의 공인회계사 채용공고를 한곳에서">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261221b">
 </head>
 <body>
   <header class="top">
@@ -28,20 +28,7 @@
 
     <div class="table-wrap">
       <table class="grid">
-        <thead>
-          <tr>
-            <th data-sort="industry" class="c-ind">업종</th>
-            <th data-sort="company" class="c-company">회사</th>
-            <th data-sort="title" class="c-title">공고 제목</th>
-            <th data-sort="location" class="c-loc">지역</th>
-            <th data-sort="career" class="c-career">경력</th>
-            <th data-sort="employment" class="c-emp">고용형태</th>
-            <th data-sort="posted" class="c-date">등록일</th>
-            <th data-sort="deadline" class="c-date">마감일</th>
-            <th data-sort="deadline" class="c-dday">D-day</th>
-            <th class="c-src">출처</th>
-          </tr>
-        </thead>
+        <thead><tr id="head"></tr></thead>
         <tbody id="list"></tbody>
       </table>
     </div>
@@ -51,6 +38,6 @@
   <footer class="wrap foot">
     공고 내용은 각 원문 사이트 기준입니다. 지원 전 원문을 꼭 확인하세요.
   </footer>
-  <script src="app.js"></script>
+  <script src="app.js?v=20261221b"></script>
 </body>
 </html>
