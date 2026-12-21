@@ -22,15 +22,28 @@
       <div class="row">
         <div id="sources" class="chips" role="group" aria-label="출처"></div>
         <label class="toggle"><input id="newOnly" type="checkbox"> 새 공고만</label>
-        <select id="sort" aria-label="정렬">
-          <option value="recent">최신순</option>
-          <option value="deadline">마감 임박순</option>
-        </select>
       </div>
       <p id="meta" class="meta">불러오는 중…</p>
     </section>
 
-    <ul id="list" class="list"></ul>
+    <div class="table-wrap">
+      <table class="grid">
+        <thead>
+          <tr>
+            <th data-sort="company" class="c-company">회사</th>
+            <th data-sort="title" class="c-title">공고 제목</th>
+            <th data-sort="location" class="c-loc">지역</th>
+            <th data-sort="career" class="c-career">경력</th>
+            <th data-sort="employment" class="c-emp">고용형태</th>
+            <th data-sort="posted" class="c-date">등록일</th>
+            <th data-sort="deadline" class="c-date">마감일</th>
+            <th data-sort="deadline" class="c-dday">D-day</th>
+            <th class="c-src">출처</th>
+          </tr>
+        </thead>
+        <tbody id="list"></tbody>
+      </table>
+    </div>
     <p id="empty" class="empty" hidden>조건에 맞는 공고가 없습니다.</p>
   </main>
 

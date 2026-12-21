@@ -22,7 +22,8 @@ data class UiState(
     val query: String = "",
     val selectedSources: Set<String> = emptySet(),
     val newOnly: Boolean = false,
-    val sortByDeadline: Boolean = false,
+    val sortKey: SortKey = SortKey.POSTED,
+    val ascending: Boolean = false,
 ) {
     val visible: List<Job>
         get() {
@@ -32,9 +33,21 @@ data class UiState(
                     (!newOnly || j.isNew()) &&
                     (q.isEmpty() || "${j.title} ${j.company} ${j.location} ${j.career}".lowercase().contains(q))
             }
-            return if (sortByDeadline) filtered.sortedBy { it.deadline ?: "9999" } else filtered
+            val cmp: Comparator<Job> = when (sortKey) {
+                SortKey.COMPANY -> compareBy { it.company }
+                SortKey.TITLE -> compareBy { it.title }
+                SortKey.LOCATION -> compareBy { it.location }
+                SortKey.CAREER -> compareBy { it.career }
+                SortKey.EMPLOYMENT -> compareBy { it.employment }
+                SortKey.POSTED -> compareBy { it.posted_at ?: it.first_seen.take(10) }
+                // 마감일 없는 공고는 방향과 관계없이 맨 뒤
+                SortKey.DEADLINE -> compareBy { it.deadline ?: if (ascending) "9999" else "0000" }
+            }
+            return filtered.sortedWith(if (ascending) cmp else cmp.reversed())
         }
 }
+
+enum class SortKey { COMPANY, TITLE, LOCATION, CAREER, EMPLOYMENT, POSTED, DEADLINE }
 
 private val KST: ZoneId = ZoneId.of("Asia/Seoul")
 
@@ -82,5 +95,9 @@ class JobsViewModel : ViewModel() {
         it.copy(selectedSources = if (s in it.selectedSources) it.selectedSources - s else it.selectedSources + s)
     }
     fun toggleNewOnly() = _state.update { it.copy(newOnly = !it.newOnly) }
-    fun toggleSort() = _state.update { it.copy(sortByDeadline = !it.sortByDeadline) }
+    /** 열 제목을 누르면 그 열로 정렬, 같은 열을 한 번 더 누르면 반대 방향 */
+    fun sortBy(key: SortKey) = _state.update {
+        if (it.sortKey == key) it.copy(ascending = !it.ascending)
+        else it.copy(sortKey = key, ascending = key != SortKey.POSTED)
+    }
 }

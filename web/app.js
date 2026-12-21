@@ -2,7 +2,7 @@
   const API = "api/jobs.json";
   const NEW_HOURS = 48;
   const $ = (id) => document.getElementById(id);
-  const state = { jobs: [], sources: {}, active: new Set(), q: "", newOnly: false, sort: "recent" };
+  const state = { jobs: [], sources: {}, active: new Set(), q: "", newOnly: false, sort: { key: "posted", dir: -1 } };
 
   const store = {
     get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
@@ -34,27 +34,32 @@
       if (q && !`${j.title} ${j.company} ${j.location} ${j.career}`.toLowerCase().includes(q)) return false;
       return true;
     });
-    if (state.sort === "deadline") {
-      items = [...items].sort((a, b) => (a.deadline || "9999").localeCompare(b.deadline || "9999"));
-    }
+    const { key, dir } = state.sort;
+    const val = (j) => key === "posted" ? (j.posted_at || j.first_seen.slice(0, 10))
+      : key === "deadline" ? (j.deadline || (dir > 0 ? "9999" : "0000"))
+      : (j[key] || "");
+    items = [...items].sort((a, b) => dir * String(val(a)).localeCompare(String(val(b)), "ko"));
     $("list").innerHTML = items.map((j) => {
       const dd = dday(j.deadline);
-      const facts = [
-        j.location && `<li>📍 ${esc(j.location)}</li>`,
-        j.career && `<li>${esc(j.career)}</li>`,
-        j.employment && `<li>${esc(j.employment)}</li>`,
-        j.deadline ? `<li>마감 ${esc(j.deadline)} ${dd ? `<span class="dday">${dd}</span>` : ""}</li>` : `<li>마감 원문 확인</li>`,
-        j.posted_at && `<li>등록 ${esc(j.posted_at)}</li>`,
-      ].filter(Boolean).join("");
+      const soon = dd && (dd === "오늘 마감" || Number(dd.slice(2)) <= 3);
       const links = j.links.map((l) =>
-        `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(state.sources[l.source] || l.source)}</a>`).join("");
-      return `<li class="job" id="job-${esc(j.id)}">
-        <h2>${isNew(j) ? '<span class="badge">NEW</span>' : ""}<a href="${esc(j.links[0]?.url)}" target="_blank" rel="noopener">${esc(j.title)}</a></h2>
-        <div class="company">${esc(j.company)}</div>
-        <ul class="facts">${facts}</ul>
-        <div class="links">${links}</div>
-      </li>`;
+        `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc((state.sources[l.source] || l.source).replace(/\s*구인.*$/, ""))}</a>`).join("");
+      return `<tr id="job-${esc(j.id)}"${isNew(j) ? ' class="is-new"' : ""}>
+        <td class="c-company" title="${esc(j.company)}">${esc(j.company)}</td>
+        <td class="c-title">${isNew(j) ? '<span class="badge">NEW</span>' : ""}<a href="${esc(j.links[0]?.url)}" target="_blank" rel="noopener" title="${esc(j.title)}">${esc(j.title)}</a></td>
+        <td class="c-loc">${esc(j.location) || "-"}</td>
+        <td class="c-career">${esc(j.career) || "-"}</td>
+        <td class="c-emp">${esc(j.employment) || "-"}</td>
+        <td class="c-date">${esc(j.posted_at) || "-"}</td>
+        <td class="c-date">${esc(j.deadline) || "원문 확인"}</td>
+        <td class="c-dday${soon ? " soon" : ""}">${dd || "-"}</td>
+        <td class="c-src">${links}</td>
+      </tr>`;
     }).join("");
+    document.querySelectorAll("th[data-sort]").forEach((th) => {
+      const on = th.dataset.sort === key && !(key === "deadline" && th.classList.contains("c-dday"));
+      th.setAttribute("aria-sort", on ? (dir > 0 ? "ascending" : "descending") : "none");
+    });
     $("empty").hidden = items.length > 0;
     $("meta").textContent = `${items.length}건 표시 · 전체 ${state.jobs.length}건 · ${state.updated ? "업데이트 " + state.updated : ""}`;
   }
@@ -78,13 +83,21 @@
   });
   $("q").addEventListener("input", (e) => { state.q = e.target.value; render(); });
   $("newOnly").addEventListener("change", (e) => { state.newOnly = e.target.checked; render(); });
-  $("sort").addEventListener("change", (e) => { state.sort = e.target.value; store.set("sort", state.sort); render(); });
+  // 열 제목을 누르면 그 열로 정렬, 한 번 더 누르면 반대 방향
+  document.querySelector(".grid thead").addEventListener("click", (e) => {
+    const th = e.target.closest("th[data-sort]");
+    if (!th) return;
+    const key = th.dataset.sort;
+    const dir = state.sort.key === key ? -state.sort.dir : (key === "posted" ? -1 : 1);
+    state.sort = { key, dir };
+    store.set("sort2", state.sort);
+    render();
+  });
 
   state.active = new Set(store.get("sources", []));
   // 카카오 요약 알림의 "전체 보기" 링크(#new)로 들어오면 새 공고만 표시
   if (location.hash === "#new") { state.newOnly = true; $("newOnly").checked = true; }
-  state.sort = store.get("sort", "recent");
-  $("sort").value = state.sort;
+  state.sort = store.get("sort2", state.sort);
 
   fetch(API, { cache: "no-cache" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
