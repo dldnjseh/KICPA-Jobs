@@ -207,3 +207,15 @@ def test_clean_title_removes_firm_name():
     # 다른 회계법인을 말하는 문장은 건드리지 않음
     assert clean_title("회계법인 및 자산운용사에서 수습 회계사 모집", "하나회계법인") == "회계법인 및 자산운용사에서 수습 회계사 모집"
     assert clean_title("[대기업] 회계사 채용", "(주)맨토스파워") == "[대기업] 회계사 채용"
+
+
+def test_kicpa_older_than_7_days_excluded():
+    from datetime import date
+    from cpajobs.filters import kicpa_too_old
+    from cpajobs.models import Job
+    k = [{"source": "kicpa_cpa", "source_id": "1", "url": "u"}]
+    s = [{"source": "saramin", "source_id": "1", "url": "u"}]
+    today = date(2026, 12, 22)
+    assert kicpa_too_old(Job(id="a", title="t", company="c", posted_at="2026-12-15", links=k), today)  # 만 7일
+    assert not kicpa_too_old(Job(id="b", title="t", company="c", posted_at="2026-12-16", links=k), today)
+    assert not kicpa_too_old(Job(id="c", title="t", company="c", posted_at="2026-12-01", links=s), today)

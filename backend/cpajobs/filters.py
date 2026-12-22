@@ -4,6 +4,7 @@
 - EXCLUDE_SOURCES   : 제외할 출처 (기본 kicpa_trainee = 한공회 구인(수습CPA))
 - MIN_CAREER_YEARS  : 최소 요구 경력이 이 값 미만인 공고 제외 (기본 5, 0 이면 끔)
 - EXCLUDE_PARTNER   : 1(기본)이면 제목에 파트너·개업·독립채산 등이 들어간 영입 공고 제외
+- KICPA_MAX_AGE_DAYS: 한공회 공고는 등록일로부터 이 일수(기본 7)가 지나면 제외 (0 이면 끔)
 
 경력 판단: 경력 칸과 제목에서 '최소 요구 연차'를 읽습니다.
   '경력5년↑', '5~10년', '5년 이상'  → 5년 (통과)
@@ -16,6 +17,7 @@ from __future__ import annotations
 
 import os
 import re
+from datetime import date, datetime, timedelta, timezone
 
 from .models import Job
 
@@ -26,6 +28,25 @@ _TRAINEE = re.compile(r"수습")
 # 개업·파트너 회계사 모집 (고용이 아닌 영입·독립채산 형태)
 _PARTNER = re.compile(r"파트너|개업|독립\s*채산|지점\s*[·.,/]?\s*분실|분실\s*개설|지점\s*개설|팀\s*단위", re.IGNORECASE)
 EXCLUDE_PARTNER = os.environ.get("EXCLUDE_PARTNER", "1") != "0"
+KICPA_MAX_AGE_DAYS = int(os.environ.get("KICPA_MAX_AGE_DAYS", "7"))
+_KST = timezone(timedelta(hours=9))
+
+
+def today_kst() -> date:
+    return datetime.now(_KST).date()
+
+
+def kicpa_too_old(job: Job, today: date | None = None) -> bool:
+    """한공회 공고이고 등록일로부터 만 KICPA_MAX_AGE_DAYS 일이 지났으면 True."""
+    if KICPA_MAX_AGE_DAYS <= 0 or not job.posted_at:
+        return False
+    if not any(l["source"].startswith("kicpa") for l in job.links):
+        return False
+    try:
+        posted = date.fromisoformat(job.posted_at)
+    except ValueError:
+        return False
+    return ((today or today_kst()) - posted).days >= KICPA_MAX_AGE_DAYS
 _RANGE = re.compile(r"(?<!\d)(\d{1,2})\s*(?:년)?\s*[~\-]\s*\d{1,2}\s*년")  # 3~5년, 3년~5년
 _ATLEAST = re.compile(r"(?<!\d)(\d{1,2})\s*년\s*(?:↑|이상|\+)")  # 5년↑, 5년 이상
 _YEARS = re.compile(r"(?:경력\s*)(?<!\d)(\d{1,2})\s*년")  # 경력 7년
@@ -60,6 +81,8 @@ def passes(job: Job) -> bool:
     if "kicpa_trainee" in EXCLUDE_SOURCES and _TRAINEE.search(job.title):
         return False  # 다른 사이트에 올라온 수습 공고도 제외
     if EXCLUDE_PARTNER and _PARTNER.search(job.title):
+        return False
+    if kicpa_too_old(job):
         return False
     if MIN_CAREER_YEARS > 0:
         y = job_min_years(job)
