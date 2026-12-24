@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24T01:52:55+00:00",
+ "updated_at": "2026-12-24T02:43:02+00:00",
  "seeded": true,
  "last_digest": "2026-12-23",
  "jobs": [
@@ -13,7 +13,7 @@
    "deadline": "2027-01-29",
    "posted_at": "2026-12-24",
    "first_seen": "2026-12-24T01:51:34+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -76,7 +76,7 @@
    "deadline": "2026-12-30",
    "posted_at": "2026-12-23",
    "first_seen": "2026-12-23T07:54:35+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -97,7 +97,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-23",
    "first_seen": "2026-12-23T04:40:47+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -160,7 +160,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-22",
    "first_seen": "2026-12-22T13:30:12+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -181,7 +181,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-22",
    "first_seen": "2026-12-22T07:55:00+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -244,7 +244,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-22",
    "first_seen": "2026-12-22T01:35:22+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -307,7 +307,7 @@
    "deadline": "2027-01-22",
    "posted_at": "2026-12-21",
    "first_seen": "2026-12-23T16:35:56+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -370,7 +370,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-21",
    "first_seen": "2026-12-21T06:55:43+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -391,7 +391,7 @@
    "deadline": "2027-01-21",
    "posted_at": "2026-12-21",
    "first_seen": "2026-12-21T06:55:43+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -412,7 +412,7 @@
    "deadline": "2026-12-24",
    "posted_at": "2026-12-21",
    "first_seen": "2026-12-21T06:55:43+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -433,7 +433,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-21",
    "first_seen": "2026-12-21T05:49:56+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -454,7 +454,7 @@
    "deadline": "2026-12-25",
    "posted_at": "2026-12-21",
    "first_seen": "2026-12-21T05:49:56+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -559,7 +559,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-20",
    "first_seen": "2026-12-19T16:59:06+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -685,7 +685,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-18",
    "first_seen": "2026-12-18T08:38:20+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -706,7 +706,7 @@
    "deadline": "2026-12-27",
    "posted_at": "2026-12-18",
    "first_seen": "2026-12-18T05:29:48+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -774,7 +774,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-18",
    "first_seen": "2026-12-18T01:33:16+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -795,7 +795,7 @@
    "deadline": "2026-12-27",
    "posted_at": "2026-12-18",
    "first_seen": "2026-12-18T01:33:16+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -837,7 +837,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-17",
    "first_seen": "2026-12-17T13:28:28+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -879,7 +879,7 @@
    "deadline": "2026-12-24",
    "posted_at": "2026-12-17",
    "first_seen": "2026-12-17T04:12:23+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -963,7 +963,7 @@
    "deadline": "2027-01-29",
    "posted_at": "2026-12-17",
    "first_seen": "2026-12-17T02:34:11+00:00",
-   "last_seen": "2026-12-22T00:02:13+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -984,7 +984,7 @@
    "deadline": "2026-12-28",
    "posted_at": "2026-12-17",
    "first_seen": "2026-12-17T02:34:11+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1005,7 +1005,7 @@
    "deadline": "2027-01-26",
    "posted_at": "2026-12-17",
    "first_seen": "2026-12-17T00:36:54+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -1047,7 +1047,7 @@
    "deadline": "2027-01-31",
    "posted_at": "2026-12-16",
    "first_seen": "2026-12-16T01:38:06+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1068,7 +1068,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-15",
    "first_seen": "2026-12-21T04:16:11+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1089,7 +1089,7 @@
    "deadline": "2027-01-31",
    "posted_at": "2026-12-15",
    "first_seen": "2026-12-15T12:16:28+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1131,7 +1131,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-15",
    "first_seen": "2026-12-15T06:09:24+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1152,7 +1152,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-15",
    "first_seen": "2026-12-15T06:09:24+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -1173,7 +1173,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-15",
    "first_seen": "2026-12-15T06:09:24+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1194,7 +1194,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-15",
    "first_seen": "2026-12-15T02:30:04+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1220,7 +1220,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-15",
    "first_seen": "2026-12-15T02:30:04+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1241,7 +1241,7 @@
    "deadline": "2027-01-31",
    "posted_at": "2026-12-15",
    "first_seen": "2026-12-15T02:30:04+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1288,7 +1288,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-14",
    "first_seen": "2026-12-14T13:34:19+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1330,7 +1330,7 @@
    "deadline": "2027-01-31",
    "posted_at": "2026-12-14",
    "first_seen": "2026-12-14T07:27:17+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1351,7 +1351,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-14",
    "first_seen": "2026-12-14T05:16:40+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1372,7 +1372,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-14",
    "first_seen": "2026-12-14T05:16:40+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1414,7 +1414,7 @@
    "deadline": "2027-01-31",
    "posted_at": "2026-12-13",
    "first_seen": "2026-12-13T13:56:44+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1482,7 +1482,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-11",
    "first_seen": "2026-12-11T12:52:37+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -1503,7 +1503,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-11",
    "first_seen": "2026-12-11T12:52:37+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1524,7 +1524,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-11",
    "first_seen": "2026-12-11T11:04:18+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1566,7 +1566,7 @@
    "deadline": "2026-12-25",
    "posted_at": "2026-12-11",
    "first_seen": "2026-12-11T07:04:38+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1587,7 +1587,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-11",
    "first_seen": "2026-12-11T05:06:53+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -1655,7 +1655,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-10",
    "first_seen": "2026-12-10T01:10:20+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1738,7 +1738,7 @@
    "deadline": "2027-01-31",
    "posted_at": "2026-12-09",
    "first_seen": "2026-12-09T09:30:49+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1780,7 +1780,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-08",
    "first_seen": "2026-12-08T09:03:59+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1801,7 +1801,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-08",
    "first_seen": "2026-12-08T05:51:40+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1822,7 +1822,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-08",
    "first_seen": "2026-12-08T04:35:28+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1869,7 +1869,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-07",
    "first_seen": "2026-12-07T09:30:16+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -1958,7 +1958,7 @@
    "deadline": "2026-12-30",
    "posted_at": "2026-12-07",
    "first_seen": "2026-12-07T00:11:03+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -1979,7 +1979,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-04",
    "first_seen": "2026-12-04T01:53:41+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -2021,7 +2021,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-04",
    "first_seen": "2026-12-03T15:56:44+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -2042,7 +2042,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-03",
    "first_seen": "2026-12-03T08:05:02+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -2063,7 +2063,7 @@
    "deadline": "2027-01-31",
    "posted_at": "2026-12-03",
    "first_seen": "2026-12-03T08:05:02+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -2110,7 +2110,7 @@
    "deadline": "2027-01-31",
    "posted_at": "2026-12-02",
    "first_seen": "2026-12-02T01:31:44+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -2152,7 +2152,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-12-01",
    "first_seen": "2026-12-01T10:39:26+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -2251,7 +2251,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-11-30",
    "first_seen": "2026-11-30T09:51:39+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -2282,7 +2282,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-11-30",
    "first_seen": "2026-11-30T06:28:29+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -2303,7 +2303,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-11-30",
    "first_seen": "2026-11-30T05:52:36+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -2506,7 +2506,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-11-27",
    "first_seen": "2026-11-30T05:52:36+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -2527,7 +2527,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-11-27",
    "first_seen": "2026-11-30T05:52:36+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -2548,7 +2548,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-11-27",
    "first_seen": "2026-11-30T05:52:36+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -2574,7 +2574,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-11-26",
    "first_seen": "2026-11-30T05:52:36+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -2595,7 +2595,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-11-26",
    "first_seen": "2026-11-30T05:52:36+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -2616,7 +2616,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-11-25",
    "first_seen": "2026-11-30T05:52:36+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -2637,7 +2637,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-11-25",
    "first_seen": "2026-11-30T05:52:36+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -2658,7 +2658,7 @@
    "deadline": "2026-12-25",
    "posted_at": "2026-11-25",
    "first_seen": "2026-11-30T05:52:36+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -2679,7 +2679,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-11-25",
    "first_seen": "2026-11-30T05:52:36+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -2700,7 +2700,7 @@
    "deadline": "2027-12-31",
    "posted_at": "2026-11-24",
    "first_seen": "2026-11-30T05:52:36+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -2747,7 +2747,7 @@
    "deadline": "2026-12-31",
    "posted_at": "2026-11-18",
    "first_seen": "2026-11-30T05:52:36+00:00",
-   "last_seen": "2026-12-24T01:51:34+00:00",
+   "last_seen": "2026-12-24T02:39:37+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
