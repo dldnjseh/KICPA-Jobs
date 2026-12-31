@@ -1,8 +1,97 @@
 {
- "updated_at": "2026-12-31T16:17:50+00:00",
+ "updated_at": "2026-12-31T18:57:39+00:00",
  "seeded": true,
  "last_digest": "2026-12-31",
  "jobs": [
+  {
+   "id": "664c596c72e83e33",
+   "title": "[한울회계법인] 2본부 회계사 모집",
+   "company": "한울회계법인",
+   "location": "서울 강남구",
+   "career": "5~10년",
+   "employment": "Full Time",
+   "deadline": "2027-01-31",
+   "posted_at": "2026-12-31",
+   "first_seen": "2026-12-31T18:55:00+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
+   "notified": false,
+   "industry_hint": "",
+   "links": [
+    {
+     "source": "kicpa_cpa",
+     "source_id": "1797311206088",
+     "url": "https://www.kicpa.or.kr/home/jobOffrSrchGnrl/detail.face?ijIdNum=1797311206088"
+    }
+   ]
+  },
+  {
+   "id": "d5a8627d398ff191",
+   "title": "[한울회계법인] 1본부 회계사 모집",
+   "company": "한울회계법인",
+   "location": "서울 강남구",
+   "career": "무관",
+   "employment": "Part Time",
+   "deadline": "2027-01-31",
+   "posted_at": "2026-12-31",
+   "first_seen": "2026-12-31T18:55:00+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
+   "notified": false,
+   "industry_hint": "",
+   "links": [
+    {
+     "source": "kicpa_cpa",
+     "source_id": "1796632473155",
+     "url": "https://www.kicpa.or.kr/home/jobOffrSrchGnrl/detail.face?ijIdNum=1796632473155"
+    },
+    {
+     "source": "kicpa_cpa",
+     "source_id": "1796632316185",
+     "url": "https://www.kicpa.or.kr/home/jobOffrSrchGnrl/detail.face?ijIdNum=1796632316185"
+    }
+   ]
+  },
+  {
+   "id": "89776ac89f3f0116",
+   "title": "[딜로이트 안진회계법인] 비금융감사본부 경력직 회계사",
+   "company": "안진회계법인",
+   "location": "서울 영등포구",
+   "career": "경력 2~9년",
+   "employment": "정규직",
+   "deadline": "2027-01-15",
+   "posted_at": "2026-12-31",
+   "first_seen": "2026-12-31T18:55:00+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
+   "notified": false,
+   "industry_hint": "회계법인",
+   "links": [
+    {
+     "source": "saramin",
+     "source_id": "55901750",
+     "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55901750"
+    }
+   ]
+  },
+  {
+   "id": "81e144498e1368df",
+   "title": "[리드넘버 회계법인] 수습 회계사(CPA) 채용 (연봉 5,400)",
+   "company": "리드넘버회계법인",
+   "location": "서울 구로구",
+   "career": "경력무관",
+   "employment": "",
+   "deadline": null,
+   "posted_at": null,
+   "first_seen": "2026-12-31T18:55:00+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
+   "notified": false,
+   "industry_hint": "",
+   "links": [
+    {
+     "source": "jobkorea",
+     "source_id": "50584866",
+     "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50584866"
+    }
+   ]
+  },
   {
    "id": "764f20f559d44864",
    "title": "[한미회계법인] 4본부 세무팀 세무사/회계사 채용 (자격 4년차 이상, 정규직)",
@@ -13,7 +102,7 @@
    "deadline": "2027-01-31",
    "posted_at": "2026-12-31",
    "first_seen": "2026-12-31T11:22:59+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -34,7 +123,7 @@
    "deadline": "2027-06-30",
    "posted_at": "2026-12-31",
    "first_seen": "2026-12-31T11:22:59+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -55,7 +144,7 @@
    "deadline": "2027-01-14",
    "posted_at": "2026-12-31",
    "first_seen": "2026-12-31T11:22:59+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -76,7 +165,7 @@
    "deadline": "2027-01-31",
    "posted_at": "2026-12-31",
    "first_seen": "2026-12-31T11:22:59+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -97,7 +186,7 @@
    "deadline": "2027-02-28",
    "posted_at": "2026-12-31",
    "first_seen": "2026-12-31T11:22:59+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -118,7 +207,7 @@
    "deadline": "2027-01-31",
    "posted_at": "2026-12-31",
    "first_seen": "2026-12-31T03:17:49+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -139,7 +228,7 @@
    "deadline": "2027-01-31",
    "posted_at": "2026-12-31",
    "first_seen": "2026-12-31T03:17:49+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -181,7 +270,7 @@
    "deadline": "2027-01-15",
    "posted_at": "2026-12-30",
    "first_seen": "2026-12-30T08:51:47+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -202,7 +291,7 @@
    "deadline": "2027-01-04",
    "posted_at": "2026-12-30",
    "first_seen": "2026-12-30T08:51:47+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -223,7 +312,7 @@
    "deadline": "2027-01-06",
    "posted_at": "2026-12-30",
    "first_seen": "2026-12-30T08:51:47+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -244,7 +333,7 @@
    "deadline": "2027-01-18",
    "posted_at": "2026-12-30",
    "first_seen": "2026-12-30T08:51:47+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "회계법인",
    "links": [
@@ -270,7 +359,7 @@
    "deadline": "2027-01-15",
    "posted_at": "2026-12-30",
    "first_seen": "2026-12-30T08:51:47+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "바이오",
    "links": [
@@ -291,7 +380,7 @@
    "deadline": "2027-01-14",
    "posted_at": "2026-12-30",
    "first_seen": "2026-12-30T01:44:28+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "서치펌",
    "links": [
@@ -299,6 +388,48 @@
      "source": "saramin",
      "source_id": "55960052",
      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55960052"
+    }
+   ]
+  },
+  {
+   "id": "06a7c8549c865e5f",
+   "title": "세연회계법인에서 파트너 회계사님을 초빙합니다",
+   "company": "세연회계법인",
+   "location": "지역무관",
+   "career": "무관",
+   "employment": "Full Time",
+   "deadline": "2027-12-31",
+   "posted_at": "2026-12-29",
+   "first_seen": "2026-12-31T18:55:00+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
+   "notified": false,
+   "industry_hint": "",
+   "links": [
+    {
+     "source": "kicpa_cpa",
+     "source_id": "1780997960582",
+     "url": "https://www.kicpa.or.kr/home/jobOffrSrchGnrl/detail.face?ijIdNum=1780997960582"
+    }
+   ]
+  },
+  {
+   "id": "b8cf9aaf0a5de65c",
+   "title": "[진평회계법인] 등록 공인회계사 채용",
+   "company": "진평회계법인",
+   "location": "서울 전체",
+   "career": "1~3년",
+   "employment": "Full Time",
+   "deadline": "2027-01-10",
+   "posted_at": "2026-12-29",
+   "first_seen": "2026-12-31T18:55:00+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
+   "notified": false,
+   "industry_hint": "",
+   "links": [
+    {
+     "source": "kicpa_cpa",
+     "source_id": "1796985574903",
+     "url": "https://www.kicpa.or.kr/home/jobOffrSrchGnrl/detail.face?ijIdNum=1796985574903"
     }
    ]
   },
@@ -312,7 +443,7 @@
    "deadline": "2027-02-28",
    "posted_at": "2026-12-29",
    "first_seen": "2026-12-29T13:14:06+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -333,7 +464,7 @@
    "deadline": "2027-01-06",
    "posted_at": "2026-12-29",
    "first_seen": "2026-12-29T13:14:06+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -354,7 +485,7 @@
    "deadline": "2027-01-08",
    "posted_at": "2026-12-29",
    "first_seen": "2026-12-29T04:31:16+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -362,6 +493,37 @@
      "source": "kicpa_trainee",
      "source_id": "1798509878908",
      "url": "https://www.kicpa.or.kr/home/jobOffrSrchNewGnrl/detail.face?ijIdNum=1798509878908"
+    }
+   ]
+  },
+  {
+   "id": "724cee50d1a283fa",
+   "title": "개업 회계사님을 모십니다 [영신회계법인]",
+   "company": "영신회계법인",
+   "location": "서울 강남구",
+   "career": "무관",
+   "employment": "Full Time",
+   "deadline": "2027-01-31",
+   "posted_at": "2026-12-28",
+   "first_seen": "2026-12-31T18:55:00+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
+   "notified": false,
+   "industry_hint": "",
+   "links": [
+    {
+     "source": "kicpa_cpa",
+     "source_id": "1786415524043",
+     "url": "https://www.kicpa.or.kr/home/jobOffrSrchGnrl/detail.face?ijIdNum=1786415524043"
+    },
+    {
+     "source": "kicpa_cpa",
+     "source_id": "1785723094199",
+     "url": "https://www.kicpa.or.kr/home/jobOffrSrchGnrl/detail.face?ijIdNum=1785723094199"
+    },
+    {
+     "source": "kicpa_cpa",
+     "source_id": "1785801986195",
+     "url": "https://www.kicpa.or.kr/home/jobOffrSrchGnrl/detail.face?ijIdNum=1785801986195"
     }
    ]
   },
@@ -375,7 +537,7 @@
    "deadline": "2027-03-03",
    "posted_at": "2026-12-28",
    "first_seen": "2026-12-28T12:01:51+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -396,7 +558,7 @@
    "deadline": "2027-01-05",
    "posted_at": "2026-12-28",
    "first_seen": "2026-12-28T12:01:51+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -417,7 +579,7 @@
    "deadline": "2027-01-08",
    "posted_at": "2026-12-28",
    "first_seen": "2026-12-28T12:01:51+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -438,7 +600,7 @@
    "deadline": null,
    "posted_at": "2026-12-28",
    "first_seen": "2026-12-28T12:01:51+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -459,7 +621,7 @@
    "deadline": null,
    "posted_at": "2026-12-28",
    "first_seen": "2026-12-28T12:01:51+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -480,7 +642,7 @@
    "deadline": "2027-01-07",
    "posted_at": "2026-12-28",
    "first_seen": "2026-12-28T12:01:51+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -501,7 +663,7 @@
    "deadline": "2027-01-28",
    "posted_at": "2026-12-28",
    "first_seen": "2026-12-28T03:02:06+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -522,7 +684,7 @@
    "deadline": "2027-01-22",
    "posted_at": "2026-12-28",
    "first_seen": "2026-12-28T03:02:06+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -539,6 +701,48 @@
    ]
   },
   {
+   "id": "67fd85455554fa50",
+   "title": "[진형회계법인] 재무자문(FDD·Valuation·IPO) 경력 회계사 채용",
+   "company": "진형회계법인",
+   "location": "서울 영등포구",
+   "career": "무관",
+   "employment": "Full Time",
+   "deadline": "2027-01-15",
+   "posted_at": "2026-12-27",
+   "first_seen": "2026-12-31T18:55:00+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
+   "notified": false,
+   "industry_hint": "",
+   "links": [
+    {
+     "source": "kicpa_cpa",
+     "source_id": "1796197173505",
+     "url": "https://www.kicpa.or.kr/home/jobOffrSrchGnrl/detail.face?ijIdNum=1796197173505"
+    }
+   ]
+  },
+  {
+   "id": "18ce2f1bc8f4f6d1",
+   "title": "[동성회계법인] 개업회계사(팀) 모집",
+   "company": "동성회계법인",
+   "location": "서울 전체",
+   "career": "5~10년",
+   "employment": "Full Time",
+   "deadline": "2027-03-31",
+   "posted_at": "2026-12-26",
+   "first_seen": "2026-12-31T18:55:00+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
+   "notified": false,
+   "industry_hint": "",
+   "links": [
+    {
+     "source": "kicpa_cpa",
+     "source_id": "1785994121520",
+     "url": "https://www.kicpa.or.kr/home/jobOffrSrchGnrl/detail.face?ijIdNum=1785994121520"
+    }
+   ]
+  },
+  {
    "id": "5adb66a74691036e",
    "title": "[코스닥 상장 자동차 부품 중견기업] 재무팀장(KICPA 보유자)",
    "company": "에이치알포유(주)",
@@ -548,7 +752,7 @@
    "deadline": "2027-01-01",
    "posted_at": "2026-12-26",
    "first_seen": "2026-12-26T03:31:40+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -569,7 +773,7 @@
    "deadline": "2027-01-01",
    "posted_at": "2026-12-26",
    "first_seen": "2026-12-26T03:31:40+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -590,7 +794,7 @@
    "deadline": "2027-01-10",
    "posted_at": "2026-12-26",
    "first_seen": "2026-12-25T23:23:32+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "헤드헌팅",
    "links": [
@@ -611,7 +815,7 @@
    "deadline": null,
    "posted_at": null,
    "first_seen": "2026-12-25T17:04:53+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -632,7 +836,7 @@
    "deadline": "2027-01-08",
    "posted_at": "2026-12-24",
    "first_seen": "2026-12-25T16:03:07+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -640,27 +844,6 @@
      "source": "saramin",
      "source_id": "55920122",
      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55920122"
-    }
-   ]
-  },
-  {
-   "id": "cafc0ab22ca32e52",
-   "title": "글로벌 바이오 AI 솔루션 기업 - Accountant (CPA) 경력직 채용",
-   "company": "(주)커리어앤스카우트",
-   "location": "경기 용인시 처인구",
-   "career": "경력3년↑",
-   "employment": "정규직",
-   "deadline": "2027-01-23",
-   "posted_at": "2026-12-24",
-   "first_seen": "2026-12-24T08:45:27+00:00",
-   "last_seen": "2026-12-28T18:52:28+00:00",
-   "notified": false,
-   "industry_hint": "SI·시스템통합",
-   "links": [
-    {
-     "source": "saramin",
-     "source_id": "55925414",
-     "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55925414"
     }
    ]
   },
@@ -674,7 +857,7 @@
    "deadline": "2027-01-08",
    "posted_at": "2026-12-24",
    "first_seen": "2026-12-24T08:45:27+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -695,7 +878,7 @@
    "deadline": "2027-01-08",
    "posted_at": "2026-12-24",
    "first_seen": "2026-12-24T07:55:55+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -716,7 +899,7 @@
    "deadline": "2027-01-15",
    "posted_at": "2026-12-24",
    "first_seen": "2026-12-24T07:55:55+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -737,7 +920,7 @@
    "deadline": "2027-01-08",
    "posted_at": "2026-12-24",
    "first_seen": "2026-12-24T07:55:55+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -779,7 +962,7 @@
    "deadline": "2027-01-08",
    "posted_at": "2026-12-24",
    "first_seen": "2026-12-24T05:39:32+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -800,7 +983,7 @@
    "deadline": "2027-01-29",
    "posted_at": "2026-12-24",
    "first_seen": "2026-12-24T01:51:34+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -821,7 +1004,7 @@
    "deadline": "2027-01-04",
    "posted_at": "2026-12-23",
    "first_seen": "2026-12-23T16:35:56+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -847,7 +1030,7 @@
    "deadline": "2027-01-07",
    "posted_at": "2026-12-23",
    "first_seen": "2026-12-23T01:51:40+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "상사",
    "links": [
@@ -868,7 +1051,7 @@
    "deadline": "2027-01-04",
    "posted_at": "2026-12-23",
    "first_seen": "2026-12-23T01:51:40+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "에너지",
    "links": [
@@ -889,7 +1072,7 @@
    "deadline": "2027-01-06",
    "posted_at": "2026-12-22",
    "first_seen": "2026-12-22T06:42:01+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -897,6 +1080,27 @@
      "source": "saramin",
      "source_id": "55905979",
      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55905979"
+    }
+   ]
+  },
+  {
+   "id": "1736bd17fb9068ce",
+   "title": "[성현회계법인] TAX팀 경력직(2~4년차) 회계사 채용",
+   "company": "BDO 성현회계법인",
+   "location": "서울 강남구",
+   "career": "3~5년",
+   "employment": "Full Time",
+   "deadline": "2027-03-31",
+   "posted_at": "2026-12-21",
+   "first_seen": "2026-12-31T18:55:00+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
+   "notified": false,
+   "industry_hint": "",
+   "links": [
+    {
+     "source": "kicpa_cpa",
+     "source_id": "1797381078560",
+     "url": "https://www.kicpa.or.kr/home/jobOffrSrchGnrl/detail.face?ijIdNum=1797381078560"
     }
    ]
   },
@@ -910,7 +1114,7 @@
    "deadline": "2027-01-22",
    "posted_at": "2026-12-21",
    "first_seen": "2026-12-23T16:35:56+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -931,7 +1135,7 @@
    "deadline": null,
    "posted_at": "2026-12-21",
    "first_seen": "2026-12-21T12:08:28+00:00",
-   "last_seen": "2026-12-30T16:43:22+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "컨설팅",
    "links": [
@@ -952,7 +1156,7 @@
    "deadline": "2027-01-14",
    "posted_at": "2026-12-21",
    "first_seen": "2026-12-21T08:16:49+00:00",
-   "last_seen": "2026-12-30T16:43:22+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "회계법인",
    "links": [
@@ -973,7 +1177,7 @@
    "deadline": "2027-01-21",
    "posted_at": "2026-12-21",
    "first_seen": "2026-12-21T06:55:43+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -994,7 +1198,7 @@
    "deadline": "2027-01-05",
    "posted_at": "2026-12-21",
    "first_seen": "2026-12-21T05:49:56+00:00",
-   "last_seen": "2026-12-30T16:43:22+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "건강보조식품",
    "links": [
@@ -1015,7 +1219,7 @@
    "deadline": null,
    "posted_at": null,
    "first_seen": "2026-12-19T16:59:06+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1036,7 +1240,7 @@
    "deadline": null,
    "posted_at": null,
    "first_seen": "2026-12-18T17:55:06+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -1057,7 +1261,7 @@
    "deadline": null,
    "posted_at": null,
    "first_seen": "2026-12-18T15:06:12+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -1099,7 +1303,7 @@
    "deadline": "2027-01-16",
    "posted_at": "2026-12-17",
    "first_seen": "2026-12-17T03:28:56+00:00",
-   "last_seen": "2026-12-30T16:43:22+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "의약·제약",
    "links": [
@@ -1120,7 +1324,7 @@
    "deadline": "2027-01-01",
    "posted_at": "2026-12-17",
    "first_seen": "2026-12-17T03:28:56+00:00",
-   "last_seen": "2026-12-30T16:43:22+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1141,7 +1345,7 @@
    "deadline": "2027-01-15",
    "posted_at": "2026-12-17",
    "first_seen": "2026-12-17T03:28:56+00:00",
-   "last_seen": "2026-12-30T16:43:22+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "의약·제약",
    "links": [
@@ -1162,7 +1366,7 @@
    "deadline": "2027-01-29",
    "posted_at": "2026-12-17",
    "first_seen": "2026-12-17T02:34:11+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1183,7 +1387,7 @@
    "deadline": "2027-01-26",
    "posted_at": "2026-12-17",
    "first_seen": "2026-12-17T00:36:54+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -1204,7 +1408,7 @@
    "deadline": "2027-01-07",
    "posted_at": "2026-12-16",
    "first_seen": "2026-12-16T07:30:08+00:00",
-   "last_seen": "2026-12-30T16:43:22+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "회계법인",
    "links": [
@@ -1225,7 +1429,7 @@
    "deadline": "2027-01-31",
    "posted_at": "2026-12-16",
    "first_seen": "2026-12-16T01:38:06+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1293,7 +1497,7 @@
    "deadline": null,
    "posted_at": null,
    "first_seen": "2026-12-14T17:23:43+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -1314,7 +1518,7 @@
    "deadline": "2027-01-31",
    "posted_at": "2026-12-14",
    "first_seen": "2026-12-14T07:27:17+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1356,7 +1560,7 @@
    "deadline": null,
    "posted_at": null,
    "first_seen": "2026-12-11T17:56:46+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1419,7 +1623,7 @@
    "deadline": "2027-01-01",
    "posted_at": "2026-12-02",
    "first_seen": "2026-12-02T09:22:05+00:00",
-   "last_seen": "2026-12-30T16:43:22+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "컨설팅",
    "links": [
@@ -1445,7 +1649,7 @@
    "deadline": "2027-01-31",
    "posted_at": "2026-12-02",
    "first_seen": "2026-12-02T01:31:44+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1466,7 +1670,7 @@
    "deadline": null,
    "posted_at": null,
    "first_seen": "2026-11-30T05:52:36+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -1492,7 +1696,7 @@
    "deadline": null,
    "posted_at": null,
    "first_seen": "2026-11-30T05:52:36+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -1539,7 +1743,7 @@
    "deadline": "2027-12-31",
    "posted_at": "2026-11-24",
    "first_seen": "2026-11-30T05:52:36+00:00",
-   "last_seen": "2026-12-31T16:15:25+00:00",
+   "last_seen": "2026-12-31T18:55:00+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
