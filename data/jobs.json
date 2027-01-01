@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T16:35:14+00:00",
+ "updated_at": "2027-01-01T21:08:21+00:00",
  "seeded": true,
  "last_digest": "2027-01-01",
  "jobs": [
@@ -13,7 +13,7 @@
    "deadline": "2027-01-31",
    "posted_at": "2026-12-31",
    "first_seen": "2026-12-31T18:55:00+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -34,7 +34,7 @@
    "deadline": "2027-01-31",
    "posted_at": "2026-12-31",
    "first_seen": "2026-12-31T18:55:00+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -60,7 +60,7 @@
    "deadline": "2027-01-15",
    "posted_at": "2026-12-31",
    "first_seen": "2026-12-31T18:55:00+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "회계법인",
    "links": [
@@ -81,7 +81,7 @@
    "deadline": null,
    "posted_at": null,
    "first_seen": "2026-12-31T18:55:00+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -102,7 +102,7 @@
    "deadline": "2027-01-31",
    "posted_at": "2026-12-31",
    "first_seen": "2026-12-31T11:22:59+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -123,7 +123,7 @@
    "deadline": "2027-06-30",
    "posted_at": "2026-12-31",
    "first_seen": "2026-12-31T11:22:59+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -144,7 +144,7 @@
    "deadline": "2027-01-14",
    "posted_at": "2026-12-31",
    "first_seen": "2026-12-31T11:22:59+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -165,7 +165,7 @@
    "deadline": "2027-01-31",
    "posted_at": "2026-12-31",
    "first_seen": "2026-12-31T11:22:59+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -186,7 +186,7 @@
    "deadline": "2027-02-28",
    "posted_at": "2026-12-31",
    "first_seen": "2026-12-31T11:22:59+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -207,7 +207,7 @@
    "deadline": "2027-01-31",
    "posted_at": "2026-12-31",
    "first_seen": "2026-12-31T03:17:49+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -228,7 +228,7 @@
    "deadline": "2027-01-31",
    "posted_at": "2026-12-31",
    "first_seen": "2026-12-31T03:17:49+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -249,7 +249,7 @@
    "deadline": "2027-01-08",
    "posted_at": "2026-12-30",
    "first_seen": "2026-12-31T11:22:59+00:00",
-   "last_seen": "2026-12-31T23:57:35+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "회계법인",
    "links": [
@@ -270,7 +270,7 @@
    "deadline": "2027-01-15",
    "posted_at": "2026-12-30",
    "first_seen": "2026-12-30T08:51:47+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -291,7 +291,7 @@
    "deadline": "2027-01-04",
    "posted_at": "2026-12-30",
    "first_seen": "2026-12-30T08:51:47+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -312,7 +312,7 @@
    "deadline": "2027-01-06",
    "posted_at": "2026-12-30",
    "first_seen": "2026-12-30T08:51:47+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -333,7 +333,7 @@
    "deadline": "2027-01-18",
    "posted_at": "2026-12-30",
    "first_seen": "2026-12-30T08:51:47+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "회계법인",
    "links": [
@@ -359,7 +359,7 @@
    "deadline": "2027-01-15",
    "posted_at": "2026-12-30",
    "first_seen": "2026-12-30T08:51:47+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "바이오",
    "links": [
@@ -380,7 +380,7 @@
    "deadline": "2027-01-14",
    "posted_at": "2026-12-30",
    "first_seen": "2026-12-30T01:44:28+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "서치펌",
    "links": [
@@ -401,7 +401,7 @@
    "deadline": "2027-12-31",
    "posted_at": "2026-12-29",
    "first_seen": "2026-12-31T18:55:00+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -422,7 +422,7 @@
    "deadline": "2027-01-10",
    "posted_at": "2026-12-29",
    "first_seen": "2026-12-31T18:55:00+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -443,7 +443,7 @@
    "deadline": "2027-02-28",
    "posted_at": "2026-12-29",
    "first_seen": "2026-12-29T13:14:06+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -464,7 +464,7 @@
    "deadline": "2027-01-06",
    "posted_at": "2026-12-29",
    "first_seen": "2026-12-29T13:14:06+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -485,7 +485,7 @@
    "deadline": "2027-01-08",
    "posted_at": "2026-12-29",
    "first_seen": "2026-12-29T04:31:16+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -506,7 +506,7 @@
    "deadline": "2027-01-31",
    "posted_at": "2026-12-28",
    "first_seen": "2026-12-31T18:55:00+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -537,7 +537,7 @@
    "deadline": "2027-03-03",
    "posted_at": "2026-12-28",
    "first_seen": "2026-12-28T12:01:51+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -558,7 +558,7 @@
    "deadline": "2027-01-05",
    "posted_at": "2026-12-28",
    "first_seen": "2026-12-28T12:01:51+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -579,7 +579,7 @@
    "deadline": "2027-01-08",
    "posted_at": "2026-12-28",
    "first_seen": "2026-12-28T12:01:51+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -600,7 +600,7 @@
    "deadline": null,
    "posted_at": "2026-12-28",
    "first_seen": "2026-12-28T12:01:51+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -621,7 +621,7 @@
    "deadline": null,
    "posted_at": "2026-12-28",
    "first_seen": "2026-12-28T12:01:51+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -642,7 +642,7 @@
    "deadline": "2027-01-07",
    "posted_at": "2026-12-28",
    "first_seen": "2026-12-28T12:01:51+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -663,7 +663,7 @@
    "deadline": "2027-01-28",
    "posted_at": "2026-12-28",
    "first_seen": "2026-12-28T03:02:06+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -684,7 +684,7 @@
    "deadline": "2027-01-22",
    "posted_at": "2026-12-28",
    "first_seen": "2026-12-28T03:02:06+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -710,7 +710,7 @@
    "deadline": "2027-01-15",
    "posted_at": "2026-12-27",
    "first_seen": "2026-12-31T18:55:00+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -731,7 +731,7 @@
    "deadline": "2027-03-31",
    "posted_at": "2026-12-26",
    "first_seen": "2026-12-31T18:55:00+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -752,7 +752,7 @@
    "deadline": "2027-01-10",
    "posted_at": "2026-12-26",
    "first_seen": "2026-12-25T23:23:32+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "헤드헌팅",
    "links": [
@@ -773,7 +773,7 @@
    "deadline": null,
    "posted_at": null,
    "first_seen": "2026-12-25T17:04:53+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -794,7 +794,7 @@
    "deadline": "2027-01-08",
    "posted_at": "2026-12-24",
    "first_seen": "2026-12-25T16:03:07+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -815,7 +815,7 @@
    "deadline": "2027-01-08",
    "posted_at": "2026-12-24",
    "first_seen": "2026-12-24T08:45:27+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -836,7 +836,7 @@
    "deadline": "2027-01-08",
    "posted_at": "2026-12-24",
    "first_seen": "2026-12-24T07:55:55+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -857,7 +857,7 @@
    "deadline": "2027-01-15",
    "posted_at": "2026-12-24",
    "first_seen": "2026-12-24T07:55:55+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -878,7 +878,7 @@
    "deadline": "2027-01-08",
    "posted_at": "2026-12-24",
    "first_seen": "2026-12-24T07:55:55+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -899,7 +899,7 @@
    "deadline": "2027-01-10",
    "posted_at": "2026-12-24",
    "first_seen": "2026-12-24T06:43:16+00:00",
-   "last_seen": "2026-12-31T23:57:35+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -920,7 +920,7 @@
    "deadline": "2027-01-08",
    "posted_at": "2026-12-24",
    "first_seen": "2026-12-24T05:39:32+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -941,7 +941,7 @@
    "deadline": "2027-01-29",
    "posted_at": "2026-12-24",
    "first_seen": "2026-12-24T01:51:34+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -962,7 +962,7 @@
    "deadline": "2027-01-04",
    "posted_at": "2026-12-23",
    "first_seen": "2026-12-23T16:35:56+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -988,7 +988,7 @@
    "deadline": "2027-01-07",
    "posted_at": "2026-12-23",
    "first_seen": "2026-12-23T01:51:40+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "상사",
    "links": [
@@ -1009,7 +1009,7 @@
    "deadline": "2027-01-04",
    "posted_at": "2026-12-23",
    "first_seen": "2026-12-23T01:51:40+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "에너지",
    "links": [
@@ -1030,7 +1030,7 @@
    "deadline": "2027-01-06",
    "posted_at": "2026-12-22",
    "first_seen": "2026-12-22T06:42:01+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -1051,7 +1051,7 @@
    "deadline": "2027-03-31",
    "posted_at": "2026-12-21",
    "first_seen": "2026-12-31T18:55:00+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1072,7 +1072,7 @@
    "deadline": "2027-01-22",
    "posted_at": "2026-12-21",
    "first_seen": "2026-12-23T16:35:56+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -1135,7 +1135,7 @@
    "deadline": "2027-01-21",
    "posted_at": "2026-12-21",
    "first_seen": "2026-12-21T06:55:43+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -1177,7 +1177,7 @@
    "deadline": null,
    "posted_at": null,
    "first_seen": "2026-12-19T16:59:06+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1198,7 +1198,7 @@
    "deadline": null,
    "posted_at": null,
    "first_seen": "2026-12-18T17:55:06+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -1219,7 +1219,7 @@
    "deadline": null,
    "posted_at": null,
    "first_seen": "2026-12-18T15:06:12+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -1282,7 +1282,7 @@
    "deadline": "2027-01-29",
    "posted_at": "2026-12-17",
    "first_seen": "2026-12-17T02:34:11+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1303,7 +1303,7 @@
    "deadline": "2027-01-26",
    "posted_at": "2026-12-17",
    "first_seen": "2026-12-17T00:36:54+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -1345,7 +1345,7 @@
    "deadline": "2027-01-31",
    "posted_at": "2026-12-16",
    "first_seen": "2026-12-16T01:38:06+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1392,7 +1392,7 @@
    "deadline": null,
    "posted_at": null,
    "first_seen": "2026-12-14T17:23:43+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -1413,7 +1413,7 @@
    "deadline": "2027-01-31",
    "posted_at": "2026-12-14",
    "first_seen": "2026-12-14T07:27:17+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1455,7 +1455,7 @@
    "deadline": null,
    "posted_at": null,
    "first_seen": "2026-12-11T17:56:46+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1518,7 +1518,7 @@
    "deadline": "2027-01-31",
    "posted_at": "2026-12-02",
    "first_seen": "2026-12-02T01:31:44+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": false,
    "industry_hint": "",
    "links": [
@@ -1539,7 +1539,7 @@
    "deadline": null,
    "posted_at": null,
    "first_seen": "2026-11-30T05:52:36+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -1565,7 +1565,7 @@
    "deadline": null,
    "posted_at": null,
    "first_seen": "2026-11-30T05:52:36+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
@@ -1612,7 +1612,7 @@
    "deadline": "2027-12-31",
    "posted_at": "2026-11-24",
    "first_seen": "2026-11-30T05:52:36+00:00",
-   "last_seen": "2027-01-01T16:32:37+00:00",
+   "last_seen": "2027-01-01T21:06:06+00:00",
    "notified": true,
    "industry_hint": "",
    "links": [
